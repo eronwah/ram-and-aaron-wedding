@@ -4,10 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wedding of Aaron & Ram</title>
-    <link rel="icon" type="image/png" href="monogram.png">
-    <link rel="stylesheet" href="style.css?v=60">
+    <link rel="icon" type="image/svg+xml" href="assets/monogram/monogram-themed.svg">
+    <link rel="stylesheet" href="style.css?v=69">
 </head>
 <body class="invitation-loading">
+
+    <!-- SHARED VECTOR MONOGRAM SPRITE (Color & Size Controlled via CSS Tokens) -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="monogram-sprite" aria-hidden="true" focusable="false">
+        <defs>
+            <g id="monogram-ring-geom">
+                <path d="M2000.04,1901.8c5.07,6.07,10.18,11.91,15.37,17.52-10.58,12.47-21.47,24.69-32.62,36.65-6.4-4.33-12.7-8.83-18.9-13.52,12.42-13.23,24.46-26.78,36.16-40.65Z"/>
+                <path d="M1946.69,1960.33c6.17,4.75,12.45,9.31,18.84,13.7-2.6,2.66-5.21,5.3-7.85,7.93-187.29,187.29-446.15,303.19-731.94,303.17-273.25.02-521.85-105.91-706.84-278.89,5.25.97,10.51,1.86,15.79,2.68,8.49,1.38,17.01,2.62,25.6,3.68,177.93,155.38,410.64,249.49,665.45,249.51,279.52-.02,532.46-113.28,715.66-296.44,1.78-1.78,3.54-3.55,5.3-5.35Z"/>
+                <path d="M510.06,1965.67c5.74,5.74,11.56,11.42,17.44,17.03-14.02-2.45-28.07-5.53-42.06-9.2-17.77-18.16-34.86-36.96-51.24-56.39,15.92,7.88,32.39,14.81,49.17,20.81,8.72,9.43,17.62,18.67,26.7,27.75Z"/>
+                <path d="M242.14,1489.59c7.34,30.2,16.02,59.88,25.99,88.95-3.47,14.87-6.12,30.04-7.98,45.27-12.4-31.98-23.24-64.75-32.46-98.18,4.31-12.24,9.11-24.26,14.44-36.04Z"/>
+                <path d="M2260.87,1250c0,246.22-85.99,472.43-229.57,650.12-5.15-5.68-10.25-11.58-15.3-17.73,138.83-173.26,221.82-393.08,221.84-632.38-.02-279.52-113.26-532.46-296.44-715.66-183.2-183.18-436.14-296.43-715.66-296.44-279.53.02-532.48,113.26-715.67,296.44-183.16,183.2-296.43,436.14-296.43,715.66,0,68.78,6.86,135.97,19.94,200.88-5.87,10.99-11.3,22.21-16.29,33.66-17.45-75.36-26.68-153.88-26.68-234.54-.02-285.8,115.88-544.65,303.17-731.94,187.29-187.31,446.15-303.19,731.96-303.19s544.65,115.88,731.94,303.19c187.31,187.29,303.19,446.15,303.19,731.94Z"/>
+            </g>
+            <g id="monogram-letter-geom">
+                <polygon points="640.05 1202.13 638.28 1207.62 638.23 1207.64 629.58 1234.39 629.58 1234.4 601.53 1239.72 614.82 1199.81 620.46 1182.95 638.23 1182.95 640.05 1202.13"/>
+                <polygon points="638.28 1207.62 638.23 1207.64 638.23 1207.62 638.28 1207.62"/>
+                <path d="M2299.81,1870.59c-.1-.2-.23-.38-.35-.58-3.44,1.61-6.98,3.06-10.61,4.33.72,1.27,1.38,2.62,1.96,4.08,4.41,11.19,6.58,22.01,6.58,32.39,0,16.02-3.78,30.02-11.38,42.06-7.63,11.99-17.39,21.76-29.45,29.4-11.99,7.58-25.42,13.18-40.21,16.78-14.79,3.6-29.02,5.41-42.62,5.41-33.58,0-65.01-9.82-94.23-29.4-22.19-14.92-43.55-33.48-64.09-55.75-5.18-5.61-10.3-11.45-15.37-17.52-1.32-1.58-2.63-3.18-3.95-4.79-26.42-32.39-51.84-68.99-76.25-109.83-24.43-40.83-48.84-82.85-73.22-126.05-24.41-43.23-49.22-85.25-74.44-126.08-25.24-40.83-51.84-77.43-79.87-109.83-28.02-32.44-57.79-58.42-89.43-78.06-17.4-10.81-35.67-18.54-54.68-23.38,56.44-7.48,106.75-18.87,150.76-34.23,86.02-30.02,151.03-67.61,195.09-112.85,44.01-45.19,68.62-94.23,73.83-147.05,5.17-52.82-6.45-101.86-34.86-147.1-28.41-45.19-72.22-82.83-131.44-112.8-59.24-30.02-130.83-45.04-214.91-45.04s-150.66,10.99-209.45,33c-58.84,22.04-106.88,49.83-144.06,83.45-37.23,33.63-63.88,70.66-79.85,111.06-16.02,40.4-21.21,78.82-15.6,115.22,5.59,36.42,21.62,68.44,48.04,96.07,26.35,27.6,63.2,45.82,110.43,54.63l1.18-12.04c-42.44-7.96-73.83-25.19-94.23-51.59-20.43-26.42-30.63-57.05-30.63-91.86s9.39-71.41,28.21-109.87c18.79-38.4,46.42-73.83,82.85-106.21,36.42-32.44,81.04-59.24,133.88-80.43,52.82-21.2,112.85-31.82,180.04-31.82,52.03,0,97.45,8.39,136.29,25.17,38.79,16.85,70.61,39.04,95.45,66.63,24.76,27.65,42.02,59.04,51.59,94.28,9.64,35.22,11.01,71.22,4.23,108.02-6.83,36.85-22.04,72.84-45.62,108.07-23.62,35.24-56.67,66.63-99.07,94.23-42.43,27.64-94.21,49.83-155.48,66.63-42.11,11.56-89.39,19.07-141.51,22.67,7.96-22.72,15.79-45.49,23.29-68.29,19.2-58.38,39.58-113.63,61.21-165.64,21.62-52.02,45.62-98.62,72.02-139.88,26.42-41.21,58.43-73.03,96.04-95.46l-2.39-11.99c-52.07,24.03-96.63,57.05-133.86,99.07-37.23,42-69.85,89.05-97.87,141.07-28.03,52.02-53.02,107.46-75.03,166.25-21.99,58.84-43.63,116.9-64.82,174.08-14.89,40.16-30.35,79.14-46.42,116.88-6.35,15.04-12.85,29.83-19.4,44.43-6.1-3.98-12.24-8.75-18.41-14.3-6.19-5.56-12.4-11.89-18.67-19.03l-2.42-2.85c-15.32-17.98-29.3-44.38-41.97-79.24l-35.75-102.57-17.08-48.92.1-.1c-.05-.1-.15-.15-.25-.25-16.83-19.05-36.88-35.14-58.47-48.46-10.58-6.1-21.48-11.8-32.67-17.06-18.74-8.87-38.22-16.55-58.33-23.1-87.16-28.59-185.73-36.09-281.57-24.99l-13.75,42.34c56.25-10.1,113.3-13.42,167.68-10.43,46.37,2.47,93.18,8.97,137.84,22.19,19.77,5.82,39.15,12.98,57.82,21.7,10.07,28.72,24.31,69.34,24.31,69.34l42.1,120.3c12.67,34.86,14.81,61.26,6.37,79.24-8.49,17.91-20.07,31.16-34.86,39.6-17.96,9.48-40.16,14.21-66.53,14.21v17.45h227.76c-8.41,16.5-17.27,32.29-26.62,47.43-13.03,21.24-27.11,41.21-42.1,59.88-.76.95-1.51,1.81-2.29,2.71-2.42,2.6-4.79,5.21-7.21,7.77-56.33,62.36-122.48,116.09-196.18,156.63-126.56,69.8-279.01,97.21-420.79,65.49-20.53-4.61-40.95-10.46-60.88-17.6-16.78-6-33.25-12.93-49.17-20.81-49.53-24.48-94.07-58.19-127.71-102.27-32.06-42.26-50.31-93.61-49.8-146.53.48-14.79,1.6-29.68,3.47-44.5,1.86-15.23,4.51-30.4,7.98-45.27,1.66-7.17,3.52-14.26,5.58-21.29,37.94-133.2,140.03-223.02,262.52-274.23,18.44-7.73,37.36-14.56,56.57-20.53l-18.31,56.29-47.56,146.33c-11.66,34.86-25.09,61.26-40.4,79.24-15.32,17.91-30.35,31.16-45.14,39.6-16.93,9.48-34.33,14.21-52.26,14.21v17.45h378.55v-17.45c-47.51,1.1-87.63-6.83-120.34-23.75-13.75-7.34-26.19-16.88-37.23-28.49-11.1-11.61-19.82-26.12-26.17-43.58-6.32-17.4-9.49-37.99-9.49-61.74s5.26-52.02,15.84-84.79l15.46-47.76,17.54-54.24,4.9-15.17,1.38-4.24v-.02l8.65-26.75.05-.02,1.78-5.49,14.67-45.39,165.26-510.57,189.43,541.2h.05c27.36,10.2,53.2,22.39,77.43,36.37l1.18.67c1.15.71,2.24,1.41,3.37,2.17l-251.04-719.82h-69.57c11.63,31.67,17.7,64.44,18.21,98.19.53,33.82-4.49,67.1-15.02,99.82l-148.57,457.07-16.88,52.07h-.05c-18.59,4.28-36.8,9.29-54.73,15.04-52.87,16.88-102.37,39.79-145.67,68.24-74.11,47.26-130.93,114.61-166,192.39-5.33,11.78-10.13,23.8-14.44,36.04-15.89,45.17-24.76,93.16-25.83,142.25-1.1,164.56,137.48,267.41,283.56,305.62,14,3.67,28.05,6.74,42.06,9.2,3.68.66,7.37,1.27,11.05,1.84,199.25,32.54,410.56-21.34,570.97-143.96,20.2-15.36,39.37-32.01,57.86-49.42,9.49-9.53,19.54-18.64,28.69-28.44,11.01-9.29,21.62-19.12,31.67-29.55,20.83-21.67,40.02-45.04,57.68-70.13,15.64-22.11,29.96-45.57,43.15-70.38,7.3-13.8,14.46-27.79,21.34-41.92,19.63-40.02,37.74-81.46,54.29-124.33,12.01-31.06,23.48-62.12,34.58-93.28,18.29-.81,36.08-1.94,53.38-3.37,23.9.1,46.37,9.92,67.53,29.41,21.21,19.63,42.2,45.62,63.02,78.04,20.81,32.39,41.82,69.04,63.02,109.83,21.19,40.83,44.01,82.85,68.42,126.1,24.43,43.2,50.45,85.22,78.06,126.03,27.59,40.83,58.42,77.45,92.42,109.87,12.62,12.01,25.7,23.15,39.25,33.39,6.2,4.69,12.5,9.2,18.9,13.52,17.31,11.71,35.35,22.08,54.09,31.09,40.83,19.63,86.45,29.4,136.85,29.4,15.22,0,30.81-2.19,46.85-6.6,15.97-4.41,30.58-10.99,43.81-19.81,13.18-8.78,24-19.59,32.39-32.39,8.44-12.82,12.62-28.03,12.62-45.62,0-15.22-3.19-29.02-9.59-41.46Z"/>
+                <path d="M2309.4,1912.05c0,17.59-4.18,32.8-12.62,45.62-8.39,12.8-19.21,23.61-32.39,32.39-13.23,8.82-27.83,15.4-43.81,19.81-16.04,4.41-31.63,6.6-46.85,6.6-50.41,0-96.02-9.77-136.85-29.4-18.74-9.01-36.78-19.38-54.09-31.09-6.4-4.33-12.7-8.83-18.9-13.52-13.56-10.25-26.63-21.39-39.25-33.39-34-32.42-64.83-69.04-92.42-109.87-27.6-40.81-53.63-82.83-78.06-126.03-24.41-43.25-47.23-85.26-68.42-126.1-21.2-40.78-42.21-77.43-63.02-109.83-20.83-32.42-41.82-58.42-63.02-78.04-21.16-19.49-43.63-29.32-67.53-29.41-17.31,1.43-35.09,2.57-53.38,3.37-11.1,31.16-22.57,62.22-34.58,93.28-16.55,42.87-34.66,84.31-54.29,124.33-6.88,14.13-14.03,28.11-21.34,41.92-13.19,24.81-27.51,48.27-43.15,70.38-17.65,25.09-36.85,48.46-57.68,70.13-10.05,10.43-20.66,20.25-31.67,29.55-9.15,9.8-19.2,18.92-28.69,28.44-18.49,17.41-37.66,34.05-57.86,49.42-160.41,122.62-371.72,176.5-570.97,143.96-3.68-.58-7.37-1.18-11.05-1.84-14.02-2.45-28.07-5.53-42.06-9.2-146.08-38.22-284.66-141.07-283.56-305.62,1.07-49.09,9.94-97.08,25.83-142.25,4.31-12.24,9.11-24.26,14.44-36.04,35.07-77.78,91.89-145.13,166-192.39,43.3-28.44,92.8-51.36,145.67-68.24,17.93-5.74,36.14-10.76,54.73-15.04h.05l16.88-52.07,148.57-457.07c10.53-32.72,15.55-66,15.02-99.82-.51-33.76-6.58-66.53-18.21-98.19h69.57l251.04,719.82c-1.14-.76-2.22-1.46-3.37-2.17l-1.18-.67c-24.23-13.98-50.08-26.17-77.43-36.37h-.05l-189.43-541.2-165.26,510.57-14.67,45.39-1.78,5.49h-.05v.02l-8.65,26.75v.02l-1.38,4.24-4.9,15.17-17.54,54.24-15.46,47.76c-10.58,32.77-15.84,60.98-15.84,84.79s3.17,44.34,9.49,61.74c6.35,17.45,15.07,31.96,26.17,43.58,11.04,11.61,23.48,21.16,37.23,28.49,32.7,16.93,72.83,24.86,120.34,23.75v17.45h-378.55v-17.45c17.93,0,35.34-4.74,52.26-14.21,14.79-8.44,29.83-21.68,45.14-39.6,15.32-17.98,28.74-44.38,40.4-79.24l47.56-146.33,18.31-56.29c-19.21,5.97-38.13,12.8-56.57,20.53-122.49,51.21-224.59,141.03-262.52,274.23-2.06,7.02-3.92,14.11-5.58,21.29-3.47,14.87-6.12,30.04-7.98,45.27-1.88,14.82-2.99,29.71-3.47,44.5-.51,52.92,17.73,104.26,49.8,146.53,33.64,44.09,78.17,77.8,127.71,102.27,15.92,7.88,32.39,14.81,49.17,20.81,19.94,7.14,40.35,13,60.88,17.6,141.79,31.72,294.24,4.31,420.79-65.49,73.7-40.53,139.85-94.26,196.18-156.63,2.42-2.55,4.79-5.17,7.21-7.77.77-.9,1.53-1.76,2.29-2.71,14.99-18.67,29.07-38.64,42.1-59.88,9.34-15.14,18.21-30.93,26.62-47.43h-227.76v-17.45c26.37,0,48.56-4.74,66.53-14.21,14.79-8.44,26.37-21.68,34.86-39.6,8.44-17.98,6.3-44.38-6.37-79.24l-42.1-120.3s-14.25-40.62-24.31-69.34c-18.67-8.72-38.05-15.87-57.82-21.7-44.66-13.23-91.47-19.72-137.84-22.19-54.39-2.99-111.44.33-167.68,10.43l13.75-42.34c95.84-11.1,194.42-3.6,281.57,24.99,20.12,6.55,39.6,14.23,58.33,23.1,11.19,5.26,22.09,10.96,32.67,17.06,21.58,13.33,41.64,29.41,58.47,48.46.1.1.2.15.25.25l-.1.1,17.08,48.92,35.75,102.57c12.67,34.86,26.65,61.26,41.97,79.24l2.42,2.85c6.27,7.14,12.49,13.47,18.67,19.03,6.17,5.54,12.31,10.31,18.41,14.3,6.55-14.61,13.05-29.4,19.4-44.43,16.07-37.74,31.54-76.73,46.42-116.88,21.19-57.18,42.82-115.24,64.82-174.08,22.01-58.8,47-114.23,75.03-166.25,28.02-52.02,60.64-99.07,97.87-141.07,37.23-42.02,81.79-75.03,133.86-99.07l2.39,11.99c-37.61,22.44-69.62,54.26-96.04,95.46-26.4,41.26-50.41,87.86-72.02,139.88-21.63,52.02-42.02,107.26-61.21,165.64-7.5,22.8-15.33,45.57-23.29,68.29,52.12-3.6,99.4-11.1,141.51-22.67,61.26-16.8,113.05-38.99,155.48-66.63,42.39-27.6,75.44-58.99,99.07-94.23,23.57-35.22,38.79-71.22,45.62-108.07,6.78-36.8,5.41-72.79-4.23-108.02-9.57-35.24-26.83-66.63-51.59-94.28-24.84-27.59-56.66-49.78-95.45-66.63-38.84-16.78-84.26-25.17-136.29-25.17-67.19,0-127.21,10.61-180.04,31.82-52.84,21.19-97.45,47.99-133.88,80.43-36.42,32.38-64.06,67.81-82.85,106.21-18.82,38.46-28.21,75.08-28.21,109.87s10.2,65.44,30.63,91.86c20.4,26.4,51.79,43.63,94.23,51.59l-1.18,12.04c-47.23-8.82-84.08-27.03-110.43-54.63-26.42-27.64-42.44-59.65-48.04-96.07-5.61-36.41-.43-74.82,15.6-115.22,15.97-40.4,42.62-77.43,79.85-111.06,37.18-33.63,85.22-61.41,144.06-83.45,58.8-22.01,128.61-33,209.45-33s155.67,15.02,214.91,45.04c59.22,29.97,103.03,67.61,131.44,112.8,28.41,45.24,40.02,94.28,34.86,147.1-5.21,52.82-29.83,101.86-73.83,147.05-44.06,45.24-109.07,82.83-195.09,112.85-44.01,15.37-94.31,26.75-150.76,34.23,19.02,4.84,37.28,12.57,54.68,23.38,31.63,19.64,61.41,45.62,89.43,78.06,28.03,32.39,54.63,68.99,79.87,109.83,25.22,40.83,50.03,82.85,74.44,126.08,24.38,43.2,48.79,85.22,73.22,126.05,24.41,40.83,49.83,77.43,76.25,109.83,1.32,1.61,2.63,3.21,3.95,4.79,5.07,6.07,10.18,11.91,15.37,17.52,20.55,22.27,41.9,40.83,64.09,55.75,29.22,19.58,60.65,29.4,94.23,29.4,13.6,0,27.83-1.81,42.62-5.41,14.79-3.6,28.21-9.2,40.21-16.78,12.06-7.63,21.81-17.41,29.45-29.4,7.6-12.04,11.38-26.04,11.38-42.06,0-10.38-2.17-21.21-6.58-32.39-.58-1.46-1.23-2.81-1.96-4.08,3.64-1.27,7.17-2.71,10.61-4.33.12.2.25.38.35.58,6.4,12.44,9.59,26.24,9.59,41.46Z"/>
+            </g>
+        </defs>
+        <symbol id="wedding-monogram" viewBox="0 0 2500 2500">
+            <use href="#monogram-ring-geom" class="monogram-ring" style="fill: var(--monogram-ring-color, #C19A6B);"/>
+            <use href="#monogram-letter-geom" class="monogram-letters" style="fill: var(--monogram-letter-color, #2C1E17);"/>
+        </symbol>
+    </svg>
 
     <!-- WEDDING INVITATION INTRO -->
     <div class="invitation-loader" id="invitation-loader" role="dialog" aria-modal="true" aria-label="Wedding invitation loading screen">
@@ -22,7 +45,39 @@
                 <span class="invitation-curtain-tie invitation-curtain-tie-right"><span class="invitation-curtain-bow"></span></span>
             </span>
         </div>
-        <img class="invitation-loader-monogram" id="invitation-loader-monogram" src="monogram.png" alt="Aaron and Ram monogram">
+        <div class="invitation-loader-monogram" id="invitation-loader-monogram">
+            <span class="invitation-loader-halo" aria-hidden="true"></span>
+            <svg class="site-monogram invitation-loader-svg" viewBox="0 0 2500 2500" role="img" aria-label="Aaron and Ram monogram">
+                <defs>
+                    <mask id="loader-ring-sweep-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2500" height="2500">
+                        <rect width="2500" height="2500" fill="#000"/>
+                        <circle class="loader-ring-sweep-circle" cx="1250" cy="1250" r="1100" fill="none" stroke="#fff" stroke-width="340"/>
+                    </mask>
+                    <mask id="loader-foil-shape-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2500" height="2500">
+                        <g fill="#fff">
+                            <use href="#monogram-ring-geom"/>
+                            <use href="#monogram-letter-geom"/>
+                        </g>
+                    </mask>
+                    <linearGradient id="loader-gold-foil-grad" x1="0%" y1="0%" x2="100%" y2="35%">
+                        <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0"/>
+                        <stop offset="38%" stop-color="#F6DFB7" stop-opacity="0.72"/>
+                        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+                        <stop offset="62%" stop-color="#D9B57C" stop-opacity="0.72"/>
+                        <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <g class="loader-ring-layer" mask="url(#loader-ring-sweep-mask)">
+                    <use href="#monogram-ring-geom" style="fill: var(--monogram-ring-color, #C19A6B);"/>
+                </g>
+                <g class="loader-letters-layer">
+                    <use href="#monogram-letter-geom" style="fill: var(--monogram-letter-color, #2C1E17);"/>
+                </g>
+                <g class="loader-shimmer-layer" mask="url(#loader-foil-shape-mask)">
+                    <rect class="loader-shimmer-bar" x="-400" y="-400" width="1400" height="3300" fill="url(#loader-gold-foil-grad)"/>
+                </g>
+            </svg>
+        </div>
         <div class="invitation-loader-content" id="invitation-loader-content">
             <span class="invitation-loader-divider" aria-hidden="true"></span>
             <p class="invitation-loader-names">Aaron &amp; Ram</p>
@@ -47,8 +102,8 @@
         </div>
         
         <!-- MATHEMATICALLY CENTERED MONOGRAM -->
-        <a href="#home" class="nav-monogram">
-            <img src="monogram.png" alt="Aaron & Ram Monogram">
+        <a href="#home" class="nav-monogram" aria-label="Aaron & Ram Home">
+            <svg class="site-monogram" viewBox="0 0 2500 2500" role="img" aria-label="Aaron & Ram Monogram"><use href="#wedding-monogram"/></svg>
         </a>
         
         <!-- DESKTOP RIGHT LINKS -->
@@ -83,6 +138,7 @@
             <a href="#venue" onclick="closeMenu()">Venue</a>
             <a href="#details" onclick="closeMenu()">Details</a>
             <a href="#wedding-party" onclick="closeMenu()">Wedding Party</a>
+            <a href="#gallery" onclick="closeMenu()">Gallery</a>
             <a href="#rsvp" onclick="closeMenu()">RSVP</a>
             <a href="#faq" onclick="closeMenu()">FAQs</a>
         </div>
@@ -90,7 +146,7 @@
 
     <!-- HOME SECTION -->
     <header id="home" class="scroll-section animate-in" style="min-height: 100vh; justify-content: center;">
-        <p style="font-family: 'Playfair Display', serif; font-size: 1.5em; color: #1a252f; font-style: italic; margin-bottom: 10px;">We are getting married!</p>
+        <p class="home-subtitle">We are getting married!</p>
         
         <video src="monogram.mp4" class="monogram-video" preload="none" loop muted playsinline></video>
         
@@ -123,39 +179,53 @@
 
     <!-- VENUE SECTION -->
     <section id="venue" class="scroll-section">
+        <p class="section-eyebrow">Ceremony &amp; Reception</p>
         <h2>THE VENUE</h2>
         <p class="section-intro">Where the magic happens</p>
 
-        <div class="venue-grid">
+        <div class="venue-grid venue-magazine-list">
             
-            <article class="venue-card">
-                <img src="church.jpg" alt="St. Benedict Parish" class="clickable-image venue-image" onclick="openImageModal(this.src)">
-                <p class="venue-type">Ceremony</p>
-                <h3 class="venue-name">St. Benedict Parish</h3>
-                <p class="venue-address">
-                    Ayala Westgrove Heights, South Blvd,<br>Silang, 4118 Cavite
-                </p>
-                <a href="https://maps.app.goo.gl/S6TyCWT5BRZ5Q8U66" target="_blank" rel="noopener noreferrer" class="rsvp-btn rsvp-btn-secondary venue-map-button">
-                    View on Google Maps
-                </a>
+            <article class="venue-card venue-card--split">
+                <div class="venue-media-frame">
+                    <img src="church.jpg" alt="St. Benedict Parish" class="clickable-image venue-image" onclick="openImageModal(this.src)">
+                </div>
+                <div class="venue-card-body">
+                    <p class="venue-type">01 &mdash; Ceremony</p>
+                    <h3 class="venue-name">St. Benedict Parish</h3>
+                    <span class="venue-accent-line" aria-hidden="true"></span>
+                    <p class="venue-address">
+                        Ayala Westgrove Heights, South Blvd,<br>Silang, 4118 Cavite
+                    </p>
+                    <a href="https://maps.app.goo.gl/S6TyCWT5BRZ5Q8U66" target="_blank" rel="noopener noreferrer" class="rsvp-btn venue-map-button">
+                        <svg class="venue-pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>View on Google Maps</span>
+                    </a>
+                </div>
             </article>
 
-            <article class="venue-card">
-                <img src="venue.jpg" alt="Alta Veranda De Tibig" class="clickable-image venue-image" onclick="openImageModal(this.src)">
-                <p class="venue-type">Reception</p>
-                <h3 class="venue-name">Alta Veranda De Tibig</h3>
-                <p class="venue-address">
-                    Silang, Cavite
-                </p>
-                <a href="https://maps.app.goo.gl/7rUXzCJksbCY1UrXA" target="_blank" rel="noopener noreferrer" class="rsvp-btn rsvp-btn-secondary venue-map-button">
-                    View on Google Maps
-                </a>
+            <article class="venue-card venue-card--split venue-card--reversed">
+                <div class="venue-media-frame">
+                    <img src="venue.jpg" alt="Alta Veranda De Tibig" class="clickable-image venue-image" onclick="openImageModal(this.src)">
+                </div>
+                <div class="venue-card-body">
+                    <p class="venue-type">02 &mdash; Reception</p>
+                    <h3 class="venue-name">Alta Veranda De Tibig</h3>
+                    <span class="venue-accent-line" aria-hidden="true"></span>
+                    <p class="venue-address">
+                        Silang, Cavite
+                    </p>
+                    <a href="https://maps.app.goo.gl/7rUXzCJksbCY1UrXA" target="_blank" rel="noopener noreferrer" class="rsvp-btn venue-map-button">
+                        <svg class="venue-pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>View on Google Maps</span>
+                    </a>
+                </div>
             </article>
         </div>
     </section>
 
     <!-- DETAILS SECTION -->
-    <section id="details" class="scroll-section" style="background-color: #f8fafc; width: 100%;">
+    <section id="details" class="scroll-section">
+        <p class="section-eyebrow">Order of the Day</p>
         <h2>THE DETAILS</h2>
         
         <div class="details-cards-container">
@@ -173,7 +243,7 @@
                     <svg viewBox="0 0 24 24"><path d="M12 2v6"/><path d="M10 5h4"/><path d="M12 8L2 16h20L12 8z"/><path d="M4 16v6h16v-6"/><path d="M10 22v-6h4v6"/></svg>
                 </div>
                 <div class="info-title">Ceremony</div>
-                <div class="info-subtitle">12:30 PM</div>
+                <div class="info-subtitle">3:00 PM</div>
                 <p class="info-text">The ceremony will be held at St. Benedict Parish in Silang, Cavite. Please arrive a little early to find your seats before the processional begins.</p>
             </div>
 
@@ -182,44 +252,65 @@
                     <svg viewBox="0 0 24 24"><path d="M14 4h6v6a6 6 0 0 1-6 6v4h-2"/><path d="M4 4h6v6a6 6 0 0 1-6 6v4H2"/><line x1="8" y1="20" x2="16" y2="20"/></svg>
                 </div>
                 <div class="info-title">Reception</div>
-                <div class="info-subtitle">3:30 PM</div>
+                <div class="info-subtitle">5:00 PM</div>
                 <p class="info-text">Join us for a night of dinner, drinks, and dancing! The celebration continues at Alta Veranda De Tibig, located just a short drive from the church.</p>
             </div>
         </div>
 
         <div class="program-container">
             <div class="timeline-wrapper">
-                <h3>PROGRAM OF EVENTS</h3>
+                <div class="program-header">
+                    <svg class="site-monogram program-crest" viewBox="0 0 2500 2500" aria-hidden="true"><use href="#wedding-monogram"/></svg>
+                    <h3>PROGRAM OF EVENTS</h3>
+                </div>
                 <div class="timeline">
                     <div class="timeline-item">
-                        <span class="timeline-time">12:30 PM</span>
-                        <div class="timeline-event">Guests Arrival</div>
-                        <div class="timeline-desc">Please arrive at the church and get settled before the ceremony.</div>
+                        <span class="timeline-time">2:30 PM</span>
+                        <span class="timeline-node" aria-hidden="true"></span>
+                        <div class="timeline-body">
+                            <div class="timeline-event">Guests Arrival</div>
+                            <div class="timeline-desc">Find your seats and settle in.</div>
+                        </div>
                     </div>
                     <div class="timeline-item">
-                        <span class="timeline-time">1:00 PM</span>
-                        <div class="timeline-event">Wedding Ceremony</div>
-                        <div class="timeline-desc">Join us as we exchange our vows at St. Benedict Parish.</div>
+                        <span class="timeline-time">3:00 PM</span>
+                        <span class="timeline-node" aria-hidden="true"></span>
+                        <div class="timeline-body">
+                            <div class="timeline-event">Wedding Ceremony</div>
+                            <div class="timeline-desc">The exchange of vows at St. Benedict Parish.</div>
+                        </div>
                     </div>
                     <div class="timeline-item">
-                        <span class="timeline-time">3:30 PM</span>
-                        <div class="timeline-event">Reception</div>
-                        <div class="timeline-desc">Enjoy cocktails and register as you arrive at the reception venue.</div>
+                        <span class="timeline-time">4:30 PM</span>
+                        <span class="timeline-node" aria-hidden="true"></span>
+                        <div class="timeline-body">
+                            <div class="timeline-event">Cocktails &amp; Photos</div>
+                            <div class="timeline-desc">Enjoy light refreshments while the couple takes photos.</div>
+                        </div>
                     </div>
                     <div class="timeline-item">
-                        <span class="timeline-time">4:00 PM</span>
-                        <div class="timeline-event">Grand Entrance & Dinner</div>
-                        <div class="timeline-desc">Welcome the newlyweds and enjoy a hearty meal.</div>
+                        <span class="timeline-time">5:30 PM</span>
+                        <span class="timeline-node" aria-hidden="true"></span>
+                        <div class="timeline-body">
+                            <div class="timeline-event">Grand Entrance &amp; Dinner</div>
+                            <div class="timeline-desc">Welcome the newlyweds and enjoy a hearty meal.</div>
+                        </div>
                     </div>
                     <div class="timeline-item">
-                        <span class="timeline-time">5:00 PM</span>
-                        <div class="timeline-event">Reception Program Begins</div>
-                        <div class="timeline-desc">Celebrate with dinner, heartfelt messages, and special moments.</div>
+                        <span class="timeline-time">7:00 PM</span>
+                        <span class="timeline-node" aria-hidden="true"></span>
+                        <div class="timeline-body">
+                            <div class="timeline-event">Speeches &amp; Toasts</div>
+                            <div class="timeline-desc">Words of love from family and friends.</div>
+                        </div>
                     </div>
                     <div class="timeline-item">
                         <span class="timeline-time">8:00 PM</span>
-                        <div class="timeline-event">Party Time</div>
-                        <div class="timeline-desc">Keep the celebration going on the dance floor.</div>
+                        <span class="timeline-node" aria-hidden="true"></span>
+                        <div class="timeline-body">
+                            <div class="timeline-event">Party Time</div>
+                            <div class="timeline-desc">Hit the dance floor and celebrate the night away!</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -412,6 +503,50 @@
         </div>
     </dialog>
 
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="scroll-section">
+        <p class="section-eyebrow">Captured Moments</p>
+        <h2>GALLERY</h2>
+        <p class="section-intro">Scroll freely or tap any photograph to browse our favorite memories</p>
+        <p id="gallery-status" class="gallery-status" role="status" aria-live="polite" hidden></p>
+
+        <div class="gallery-strip-shell">
+            <div id="gallery-strip-viewport" class="gallery-strip-viewport" role="region" aria-label="Captured moments photo gallery" tabindex="0">
+                <div id="gallery-strip-track" class="gallery-strip-track"></div>
+            </div>
+        </div>
+    </section>
+
+    <dialog id="gallery-modal" class="gallery-modal" aria-labelledby="gallery-modal-caption" aria-modal="true">
+        <div class="gallery-modal-header">
+            <span id="gallery-modal-counter" class="gallery-modal-counter" aria-live="polite">01 / 08</span>
+            <button type="button" class="gallery-modal-close" aria-label="Close gallery viewer">&times;</button>
+        </div>
+
+        <div id="gallery-modal-stage" class="gallery-modal-stage">
+            <button type="button" id="gallery-modal-prev" class="gallery-modal-nav gallery-modal-prev" aria-label="Previous photo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+
+            <div id="gallery-modal-media" class="gallery-modal-media">
+                <img id="gallery-modal-image" class="gallery-modal-image" alt="" hidden>
+                <div id="gallery-modal-placeholder" class="gallery-modal-placeholder" hidden>
+                    <svg class="site-monogram gallery-placeholder-monogram" viewBox="0 0 2500 2500" aria-hidden="true"><use href="#wedding-monogram"/></svg>
+                    <span class="gallery-placeholder-label">Photo coming soon</span>
+                    <small id="gallery-modal-placeholder-file" class="gallery-placeholder-file"></small>
+                </div>
+            </div>
+
+            <button type="button" id="gallery-modal-next" class="gallery-modal-nav gallery-modal-next" aria-label="Next photo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>
+            </button>
+        </div>
+
+        <div id="gallery-modal-pagination" class="gallery-modal-pagination" role="tablist" aria-label="Choose a gallery photograph"></div>
+
+        <p id="gallery-modal-caption" class="gallery-modal-caption"></p>
+    </dialog>
+
     <!-- RSVP SECTION -->
     <section id="rsvp" class="scroll-section">
         <h2 class="rsvp-section-heading">KINDLY REPLY</h2>
@@ -427,7 +562,7 @@
             <button class="rsvp-dialog-close" type="button" aria-label="Close RSVP form" onclick="closeRsvpForm()">&times;</button>
             <div id="rsvp-flow-loader" class="rsvp-flow-loader" data-mode="intro" role="status" aria-live="polite" hidden>
                 <div class="rsvp-loader-content">
-                    <img class="rsvp-loader-monogram" src="assets/rsvp-monogram.png" alt="Aaron and Ram monogram" onerror="this.hidden = true">
+                    <svg class="site-monogram rsvp-loader-monogram" viewBox="0 0 2500 2500" role="img" aria-label="Aaron and Ram monogram"><use href="#wedding-monogram"/></svg>
                     <div class="rsvp-loader-progress" aria-hidden="true"><span></span></div>
                     <p id="rsvp-loader-title" class="rsvp-loader-title">Taking you to our RSVP...</p>
                     <p id="rsvp-loader-note" class="rsvp-loader-note" hidden></p>
@@ -436,7 +571,7 @@
 
             <div id="rsvp-form-panel" class="rsvp-form-panel" tabindex="-1" hidden>
                 <header class="rsvp-form-header">
-                    <img class="rsvp-form-monogram" src="monogram.png" alt="Aaron and Ram monogram">
+                    <svg class="site-monogram rsvp-form-monogram" viewBox="0 0 2500 2500" role="img" aria-label="Aaron and Ram monogram"><use href="#wedding-monogram"/></svg>
                     <p class="rsvp-form-couple">Aaron <span>&amp;</span> Ram</p>
                     <span class="rsvp-mini-divider" aria-hidden="true"></span>
                 </header>
@@ -485,7 +620,6 @@
                     <div id="success-section" class="rsvp-success-section" style="display: none;">
                         <div class="rsvp-success-check" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27.5 22 35l17-19" /></svg></div>
                         <h4 id="success-greeting" class="rsvp-success-greeting">See you there!</h4>
-                        <span class="rsvp-mini-divider" aria-hidden="true"></span>
                         <p class="rsvp-success-message">Your RSVP has been received, and your seat is saved. We are truly overjoyed that you will celebrate with us.</p>
                         <p class="rsvp-success-note">We can't wait to share this day with you. Until then, we are counting down days.</p>
                         <p class="rsvp-success-signoff">With Love, Aaron &amp; Ram</p>
@@ -493,11 +627,11 @@
                     </div>
 
                     <div id="already-responded-section" style="display: none; text-align: center;">
-                        <h4 style="color: #2c3e50; font-size: 1.5em; margin-bottom: 10px;">You have already submitted your RSVP.</h4>
-                        <p style="color: #7f8c8d; font-style: italic;">Thank you!</p>
+                        <h4 style="color: var(--color-espresso); font-size: 1.5em; margin-bottom: 10px;">You have already submitted your RSVP.</h4>
+                        <p style="color: var(--color-text-muted); font-style: italic;">Thank you!</p>
                         <p style="margin: 30px 0;">Do you need to change your guest count or cancel your attendance?</p>
                         <button class="rsvp-btn rsvp-btn-secondary form-submit-btn" type="button" onclick="openContactModal()">Yes, I need to make changes</button>
-                        <button class="rsvp-btn rsvp-btn-secondary form-submit-btn" style="margin-top: 10px; border: none; background: transparent; text-decoration: underline;" type="button" onclick="resetRSVPForm()">Search another name</button>
+                        <button class="rsvp-btn rsvp-btn-secondary form-submit-btn" style="margin-top: 10px; border: none; background: transparent; text-decoration: underline; color: var(--color-primary);" type="button" onclick="resetRSVPForm()">Search another name</button>
                     </div>
 
                     <div id="update-rsvp-section" class="rsvp-update-section" style="display: none;">
@@ -527,7 +661,7 @@
     </section>
 
     <!-- FAQ SECTION -->
-    <section id="faq" class="scroll-section" style="background-color: #f8fafc; width: 100%; padding-bottom: 40px;">
+    <section id="faq" class="scroll-section">
         <h2>FREQUENTLY ASKED QUESTIONS</h2>
         <p class="section-intro">Some details to help you prepare for our big day.</p>
         
@@ -561,11 +695,14 @@
         </a>
     </section>
 
+    <!-- AMBIENT FALLING PETALS OVERLAY -->
+    <canvas id="wedding-petals-canvas" class="wedding-petals-canvas" aria-hidden="true"></canvas>
+
     <footer id="site-footer" class="site-footer">
         <div class="footer-signature" aria-label="Aaron and Ram">
             <span class="footer-name">Aaron</span>
             <span class="footer-divider" aria-hidden="true">|</span>
-            <img src="monogram.png" alt="Aaron and Ram monogram">
+            <svg class="site-monogram footer-monogram" viewBox="0 0 2500 2500" role="img" aria-label="Aaron and Ram monogram"><use href="#wedding-monogram"/></svg>
             <span class="footer-divider" aria-hidden="true">|</span>
             <span class="footer-name">Ram</span>
         </div>
@@ -662,7 +799,7 @@
 
         function setupActiveNavigation() {
             const nav = document.getElementById('navbar');
-            const sectionIds = ['home', 'our-story', 'venue', 'details', 'wedding-party', 'rsvp', 'faq'];
+            const sectionIds = ['home', 'our-story', 'venue', 'details', 'wedding-party', 'gallery', 'rsvp', 'faq'];
             let scheduled = false;
 
             const updateActiveLink = () => {
@@ -701,8 +838,9 @@
         function setupSectionReveals() {
             const revealTargets = [
                 ...document.querySelectorAll('.venue-card'),
-                ...document.querySelectorAll('#details .info-card, #details .timeline-item, #details .details-followup-section'),
+                ...document.querySelectorAll('#details .details-cards-container, #details .program-container, #details .details-followup-section'),
                 ...document.querySelectorAll('#wedding-party .party-group'),
+                ...document.querySelectorAll('#gallery .gallery-strip-shell'),
                 ...document.querySelectorAll('#faq .faq-item'),
                 ...document.querySelectorAll('#site-footer')
             ];
@@ -743,11 +881,12 @@
             let resizeFrame = 0;
             const fitSubtitle = () => {
                 subtitle.style.fontSize = '';
+                if (window.innerWidth <= 768) return;
                 const availableWidth = subtitle.clientWidth;
                 const naturalWidth = subtitle.scrollWidth;
                 const baseSize = Number.parseFloat(getComputedStyle(subtitle).fontSize) || 16;
                 if (availableWidth > 0 && naturalWidth > availableWidth) {
-                    const fittedSize = Math.max(8, baseSize * (availableWidth / naturalWidth));
+                    const fittedSize = Math.max(12, baseSize * (availableWidth / naturalWidth));
                     subtitle.style.fontSize = `${fittedSize}px`;
                 }
             };
@@ -1329,7 +1468,7 @@
             const progress = document.getElementById('invitation-loader-progress');
             const progressFill = progress?.querySelector('span');
             const openButton = document.getElementById('invitation-loader-open');
-            const navLogo = document.querySelector('#navbar .nav-monogram img');
+            const navLogo = document.querySelector('#navbar .nav-monogram .site-monogram, #navbar .nav-monogram img');
             if (!loader || !logo || !content || !progress || !progressFill || !openButton || !navLogo) {
                 document.body.classList.remove('invitation-loading');
                 document.documentElement.classList.remove('invitation-loading');
@@ -1354,15 +1493,16 @@
             const updateLogoTarget = () => {
                 const target = navLogo.getBoundingClientRect();
                 const nav = document.getElementById('navbar').getBoundingClientRect();
-                const startWidth = logo.offsetWidth || 1;
-                const startHeight = logo.offsetHeight || 1;
+                const logoStyle = getComputedStyle(logo);
+                const startWidth = Number.parseFloat(logoStyle.width) || logo.getBoundingClientRect().width || 1;
+                const startHeight = Number.parseFloat(logoStyle.height) || logo.getBoundingClientRect().height || 1;
                 const targetWidth = target.width || 44;
                 const targetHeight = target.height || 44;
                 const targetCenterX = target.width ? target.left + target.width / 2 : window.innerWidth / 2;
                 const targetCenterY = target.height ? target.top + target.height / 2 : nav.top + nav.height / 2;
                 const targetScale = Math.min(targetWidth / startWidth, targetHeight / startHeight);
                 const targetX = targetCenterX - window.innerWidth / 2;
-                const logoStartCenterY = Number.parseFloat(getComputedStyle(logo).top) + startHeight / 2;
+                const logoStartCenterY = Number.parseFloat(logoStyle.top);
                 const targetY = targetCenterY - logoStartCenterY;
                 logo.dataset.targetX = String(targetX);
                 logo.dataset.targetY = String(targetY);
@@ -1992,7 +2132,7 @@
                         
                         let eligibilityMsg = "We have reserved a seat in your honor.";
                         if(extraCompanionsAllowed > 0) {
-                            eligibilityMsg = `We have reserved a seat in your honor. You are also eligible to bring up to <strong style="color:#1a252f;">${extraCompanionsAllowed} additional guest(s)</strong>.`;
+                            eligibilityMsg = `We have reserved a seat in your honor. You are also eligible to bring up to <strong style="color:var(--color-primary);">${extraCompanionsAllowed} additional guest(s)</strong>.`;
                         }
                         document.getElementById('eligibility-msg').innerHTML = eligibilityMsg;
                     }
@@ -2047,24 +2187,9 @@
                 input.className = 'companion-name-input';
                 input.placeholder = `Name of Additional Guest ${i + 1} *`;
                 input.setAttribute('aria-label', input.placeholder);
-                input.style.width = '100%';
-                input.style.padding = '12px';
-                input.style.border = 'none';
-                input.style.borderBottom = '1px solid #cbd5e1';
-                input.style.fontFamily = "'Montserrat', sans-serif";
-                input.style.marginBottom = '15px';
-                input.style.background = 'transparent';
-                input.style.outline = 'none';
                 input.required = true;
-                
-                input.addEventListener('focus', function() { this.style.borderBottom = '1px solid #2c3e50'; });
-                input.addEventListener('blur', function() { this.style.borderBottom = '1px solid #cbd5e1'; });
 
-                const animatedBar = document.createElement('span');
-                animatedBar.className = 'rsvp-input-bar';
-                animatedBar.setAttribute('aria-hidden', 'true');
-
-                fieldShell.append(input, animatedBar);
+                fieldShell.appendChild(input);
                 container.appendChild(fieldShell);
             }
         }
@@ -2097,10 +2222,10 @@
                         if (!input.value.trim()) {
                             msg.innerText = "Please provide names for all additional guests.";
                             msg.style.color = "#e74c3c";
-                            input.style.borderBottom = "1px solid #e74c3c"; 
+                            input.style.boxShadow = "0 0 0 2px #e74c3c"; 
                             return;
                         } else {
-                            input.style.borderBottom = "1px solid #cbd5e1"; 
+                            input.style.boxShadow = ""; 
                         }
                         guestNamesArray.push(input.value.trim());
                     }
@@ -3043,11 +3168,758 @@
             }
         }
 
+        function setupWeddingPetals() {
+            const canvas = document.getElementById('wedding-petals-canvas');
+            if (!canvas || !canvas.getContext) return;
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (reducedMotion.matches) return;
+
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const PALETTE = [
+                { base: 'rgba(255, 253, 248, 0.86)', shade: 'rgba(232, 217, 198, 0.62)' },
+                { base: 'rgba(246, 234, 218, 0.82)', shade: 'rgba(214, 189, 158, 0.58)' },
+                { base: 'rgba(232, 211, 185, 0.76)', shade: 'rgba(193, 154, 107, 0.50)' },
+                { base: 'rgba(218, 192, 160, 0.70)', shade: 'rgba(160, 118, 76, 0.42)' }
+            ];
+
+            let width = 0;
+            let height = 0;
+            let petals = [];
+            let rafId = 0;
+            let started = false;
+            let lastScrollY = window.scrollY || 0;
+            let breezeX = 0;
+            let breezeY = 0;
+
+            const getTargetCount = () => (window.innerWidth <= 768 ? 14 : 22);
+
+            const createPetal = (spreadVertically = false) => {
+                const tone = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+                const isMobile = window.innerWidth <= 768;
+                return {
+                    x: Math.random() * (width || window.innerWidth),
+                    y: spreadVertically ? Math.random() * (height || window.innerHeight) : -24 - Math.random() * 55,
+                    size: (isMobile ? 5.8 : 6.8) + Math.random() * (isMobile ? 5.6 : 7.4),
+                    vy: 0.34 + Math.random() * 0.54,
+                    vx: -0.22 + Math.random() * 0.52,
+                    swayAmp: 0.32 + Math.random() * 0.62,
+                    swayFreq: 0.007 + Math.random() * 0.011,
+                    phase: Math.random() * Math.PI * 2,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.017,
+                    flipPhase: Math.random() * Math.PI * 2,
+                    flipSpeed: 0.016 + Math.random() * 0.019,
+                    tone
+                };
+            };
+
+            const syncPetalCount = () => {
+                const target = getTargetCount();
+                while (petals.length < target) petals.push(createPetal(true));
+                if (petals.length > target) petals.length = target;
+            };
+
+            const resizeCanvas = () => {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                syncPetalCount();
+            };
+
+            const drawPetal = p => {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+                const scaleY = 0.54 + 0.46 * Math.abs(Math.cos(p.flipPhase));
+                const scaleX = 0.72 + 0.28 * Math.sin(p.flipPhase);
+                ctx.scale(scaleX, scaleY);
+
+                const s = p.size;
+                const grad = ctx.createRadialGradient(-s * 0.2, -s * 0.25, s * 0.1, 0, 0, s * 1.3);
+                grad.addColorStop(0, p.tone.base);
+                grad.addColorStop(1, p.tone.shade);
+
+                ctx.beginPath();
+                ctx.moveTo(0, -s);
+                ctx.bezierCurveTo(s * 0.95, -s * 0.85, s * 1.05, s * 0.45, 0, s);
+                ctx.bezierCurveTo(-s * 0.85, s * 0.55, -s * 0.8, -s * 0.65, 0, -s);
+                ctx.closePath();
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+                ctx.lineWidth = 0.55;
+                ctx.stroke();
+                ctx.restore();
+            };
+
+            const tick = () => {
+                if (document.hidden || reducedMotion.matches) {
+                    rafId = 0;
+                    return;
+                }
+                ctx.clearRect(0, 0, width, height);
+                breezeX *= 0.94;
+                breezeY *= 0.92;
+
+                for (let i = 0; i < petals.length; i++) {
+                    const p = petals[i];
+                    p.phase += p.swayFreq;
+                    p.flipPhase += p.flipSpeed;
+                    p.angle += p.spin + breezeX * 0.006;
+                    p.x += p.vx + Math.sin(p.phase) * p.swayAmp + breezeX * 0.55;
+                    p.y += p.vy + breezeY * 0.35;
+
+                    if (p.y > height + 28) {
+                        petals[i] = createPetal(false);
+                    } else if (p.y < -65) {
+                        p.y = height + 20;
+                    }
+                    if (p.x > width + 32) {
+                        p.x = -24;
+                    } else if (p.x < -32) {
+                        p.x = width + 24;
+                    }
+                    drawPetal(petals[i]);
+                }
+                rafId = window.requestAnimationFrame(tick);
+            };
+
+            const startLoop = () => {
+                if (!started || rafId || document.hidden || reducedMotion.matches) return;
+                rafId = window.requestAnimationFrame(tick);
+            };
+
+            const activatePetals = () => {
+                if (started || reducedMotion.matches) return;
+                started = true;
+                resizeCanvas();
+                canvas.classList.add('is-active');
+                startLoop();
+            };
+
+            window.addEventListener('scroll', () => {
+                const currentY = window.scrollY || 0;
+                const delta = currentY - lastScrollY;
+                lastScrollY = currentY;
+                if (!started || delta === 0) return;
+                const clamped = Math.max(-28, Math.min(28, delta));
+                breezeX = Math.max(-3.2, Math.min(3.2, breezeX + clamped * 0.045));
+                breezeY = Math.max(-1.8, Math.min(2.2, breezeY - clamped * 0.025));
+            }, { passive: true });
+
+            window.addEventListener('resize', () => {
+                if (started) resizeCanvas();
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    if (rafId) {
+                        window.cancelAnimationFrame(rafId);
+                        rafId = 0;
+                    }
+                } else {
+                    startLoop();
+                }
+            });
+
+            if (document.getElementById('invitation-loader')) {
+                document.addEventListener('invitation:open', () => {
+                    window.setTimeout(activatePetals, 450);
+                }, { once: true });
+                document.addEventListener('invitation:opened', activatePetals, { once: true });
+            } else {
+                activatePetals();
+            }
+        }
+
+        // Dedicated read-only Apps Script web app for the Gallery tab (up to 8 photos).
+        const GALLERY_API_URL = 'https://script.google.com/macros/s/AKfycbxD3zkduJP7t3TjzGv7tazMExuqldUtZejkyOPfPK7mVCIEirg-4AQiOrF5vYVM5rY/exec';
+        const GALLERY_MAX_PHOTOS = 8;
+        const GALLERY_ASSET_BASE = 'assets/galleryphotos/';
+        const GALLERY_FALLBACK_ITEMS = [
+            { display_order: 1, description: 'A quiet smile shared before our forever begins.', image_file: 'gallery-1.jpg' },
+            { display_order: 2, description: 'Hand in hand, grateful for every step that brought us here.', image_file: 'gallery-2.jpg' },
+            { display_order: 3, description: 'Warm golden light and laughter that feels like home.', image_file: 'gallery-3.jpg' },
+            { display_order: 4, description: 'Simple moments together are our favorite memories.', image_file: 'gallery-4.jpg' },
+            { display_order: 5, description: 'Looking ahead to July 28, 2027 with full hearts.', image_file: 'gallery-5.jpg' },
+            { display_order: 6, description: "In God's perfect time, two paths became one.", image_file: 'gallery-6.jpg' },
+            { display_order: 7, description: 'Every glance a promise, every laugh a blessing.', image_file: 'gallery-7.jpg' },
+            { display_order: 8, description: 'Forever starts with you — Aaron & Ram.', image_file: 'gallery-8.jpg' }
+        ];
+
+        const galleryState = {
+            items: [],
+            currentIndex: 0,
+            lastTrigger: null,
+            stripCleanup: null,
+            isDraggingStrip: false
+        };
+
+        function normalizeGalleryRows(rows) {
+            if (!Array.isArray(rows)) return [];
+            return rows
+                .map((row, sourceIndex) => {
+                    const enteredOrder = Number(row && row.display_order);
+                    const description = String((row && (row.description ?? row.caption ?? row.sentence)) || '').trim();
+                    const imageFile = String((row && (row.image_file ?? row.image ?? row.file)) || '').trim();
+                    return {
+                        display_order: Number.isFinite(enteredOrder) && enteredOrder > 0 ? enteredOrder : sourceIndex + 1,
+                        description,
+                        image_file: imageFile,
+                        resolvedSrc: '',
+                        imageMissing: false,
+                        _sourceIndex: sourceIndex
+                    };
+                })
+                .filter(item => item.image_file || item.description)
+                .sort((a, b) => a.display_order - b.display_order || a._sourceIndex - b._sourceIndex)
+                .slice(0, GALLERY_MAX_PHOTOS);
+        }
+
+        function buildGalleryImageUrl(imageFile) {
+            const cleanFile = String(imageFile || '').trim();
+            if (!cleanFile) return '';
+            if (/^https?:\/\//i.test(cleanFile) || cleanFile.startsWith('assets/')) {
+                return cleanFile;
+            }
+            return `${GALLERY_ASSET_BASE}${encodeURIComponent(cleanFile)}?v=1`;
+        }
+
+        function createGalleryCard(item, index, isClone) {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'gallery-card';
+            card.dataset.galleryIndex = String(index);
+            if (isClone) {
+                card.tabIndex = -1;
+                card.setAttribute('aria-hidden', 'true');
+            } else {
+                card.setAttribute('aria-label', `Open gallery photo ${index + 1}${item.description ? `: ${item.description}` : ''}`);
+            }
+
+            const frame = document.createElement('span');
+            frame.className = 'gallery-card-frame';
+
+            const img = document.createElement('img');
+            img.className = 'gallery-card-photo';
+            img.alt = isClone ? '' : (item.description || `Aaron and Ram gallery photograph ${index + 1}`);
+            img.loading = 'eager';
+            img.decoding = 'async';
+            img.hidden = true;
+
+            const placeholder = document.createElement('span');
+            placeholder.className = 'gallery-card-placeholder';
+            placeholder.innerHTML =
+                '<svg class="site-monogram gallery-card-monogram" viewBox="0 0 2500 2500" aria-hidden="true"><use href="#wedding-monogram"/></svg>' +
+                `<span class="gallery-card-badge">Photo ${String(index + 1).padStart(2, '0')}</span>`;
+
+            const markLoaded = () => {
+                img.hidden = false;
+                placeholder.hidden = true;
+                card.classList.add('has-photo');
+                item.resolvedSrc = img.currentSrc || img.src;
+                item.imageMissing = false;
+            };
+
+            const markError = () => {
+                img.hidden = true;
+                placeholder.hidden = false;
+                card.classList.remove('has-photo');
+                item.imageMissing = true;
+            };
+
+            const imgUrl = buildGalleryImageUrl(item.image_file);
+            if (imgUrl) {
+                img.addEventListener('load', markLoaded, { once: true });
+                img.addEventListener('error', markError, { once: true });
+                img.src = imgUrl;
+                if (img.complete && img.naturalWidth > 0) markLoaded();
+            } else {
+                item.imageMissing = true;
+            }
+
+            frame.append(img, placeholder);
+
+            const caption = document.createElement('span');
+            caption.className = 'gallery-card-caption';
+            caption.textContent = item.description || `Captured Moment ${String(index + 1).padStart(2, '0')}`;
+
+            card.append(frame, caption);
+            card.addEventListener('click', () => {
+                if (galleryState.isDraggingStrip) return;
+                openGalleryModal(index, card);
+            });
+            return card;
+        }
+
+        function setupGalleryStripAutoScroll(viewport, track, uniqueCount) {
+            if (typeof galleryState.stripCleanup === 'function') {
+                galleryState.stripCleanup();
+                galleryState.stripCleanup = null;
+            }
+
+            const shell = viewport.closest('.gallery-strip-shell');
+            const dialog = document.getElementById('gallery-modal');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const AUTO_SCROLL_SPEED = 36; // px per second
+
+            let loopWidth = 0;
+            let rafId = 0;
+            let lastTime = 0;
+            let subPixelScroll = 0;
+            let isHovering = false;
+            let isFocused = false;
+            let isUserScrolling = false;
+            let isPointerDragging = false;
+            let dragStartX = 0;
+            let dragStartScroll = 0;
+            let didDrag = false;
+            let resumeTimer = 0;
+
+            const measureLoopWidth = () => {
+                const firstCard = track.children[0];
+                const firstClone = track.children[uniqueCount];
+                if (firstCard && firstClone) {
+                    loopWidth = Math.max(0, firstClone.offsetLeft - firstCard.offsetLeft);
+                } else {
+                    loopWidth = 0;
+                }
+                if (loopWidth > 0 && viewport.scrollLeft < 2) {
+                    viewport.scrollLeft = 2;
+                    subPixelScroll = viewport.scrollLeft;
+                }
+            };
+
+            const wrapScroll = () => {
+                if (loopWidth <= 0) return;
+                if (viewport.scrollLeft >= loopWidth) {
+                    viewport.scrollLeft -= loopWidth;
+                    subPixelScroll = viewport.scrollLeft;
+                } else if (viewport.scrollLeft <= 0) {
+                    viewport.scrollLeft += loopWidth;
+                    subPixelScroll = viewport.scrollLeft;
+                }
+            };
+
+            const pauseForUserActivity = (delayMs = 1200) => {
+                isUserScrolling = true;
+                window.clearTimeout(resumeTimer);
+                resumeTimer = window.setTimeout(() => {
+                    isUserScrolling = false;
+                    subPixelScroll = viewport.scrollLeft;
+                    lastTime = performance.now();
+                }, delayMs);
+            };
+
+            const shouldAutoScroll = () => {
+                if (reducedMotion.matches || document.hidden || loopWidth <= 0) return false;
+                if (isHovering || isFocused || isUserScrolling || isPointerDragging) return false;
+                if (dialog && dialog.open) return false;
+                return viewport.scrollWidth > viewport.clientWidth + 4;
+            };
+
+            const tick = now => {
+                if (!lastTime) lastTime = now;
+                const dt = Math.min(48, Math.max(0, now - lastTime));
+                lastTime = now;
+
+                if (shouldAutoScroll()) {
+                    if (Math.abs(subPixelScroll - viewport.scrollLeft) > 2) {
+                        subPixelScroll = viewport.scrollLeft;
+                    }
+                    subPixelScroll += (AUTO_SCROLL_SPEED * dt) / 1000;
+                    if (subPixelScroll >= loopWidth) {
+                        subPixelScroll -= loopWidth;
+                    }
+                    viewport.scrollLeft = subPixelScroll;
+                } else {
+                    subPixelScroll = viewport.scrollLeft;
+                }
+
+                rafId = window.requestAnimationFrame(tick);
+            };
+
+            const onPointerEnter = event => {
+                if (event.pointerType === 'mouse') isHovering = true;
+            };
+            const onPointerLeave = event => {
+                if (event.pointerType === 'mouse') {
+                    isHovering = false;
+                    subPixelScroll = viewport.scrollLeft;
+                }
+            };
+            const onFocusIn = () => { isFocused = true; };
+            const onFocusOut = () => {
+                isFocused = false;
+                subPixelScroll = viewport.scrollLeft;
+            };
+            const onWheel = event => {
+                if (Math.abs(event.deltaX) > 0 || event.shiftKey) {
+                    pauseForUserActivity(1200);
+                }
+            };
+            const onTouchStart = () => {
+                isUserScrolling = true;
+                window.clearTimeout(resumeTimer);
+            };
+            const onTouchEnd = () => {
+                pauseForUserActivity(1400);
+            };
+            const onScroll = () => {
+                wrapScroll();
+            };
+
+            const onPointerDown = event => {
+                if (event.pointerType !== 'mouse' || event.button !== 0) return;
+                isPointerDragging = true;
+                didDrag = false;
+                galleryState.isDraggingStrip = false;
+                dragStartX = event.clientX;
+                dragStartScroll = viewport.scrollLeft;
+                window.clearTimeout(resumeTimer);
+            };
+            const onPointerMove = event => {
+                if (!isPointerDragging) return;
+                const dx = event.clientX - dragStartX;
+                if (!didDrag && Math.abs(dx) > 6) {
+                    didDrag = true;
+                    galleryState.isDraggingStrip = true;
+                    viewport.classList.add('is-dragging');
+                }
+                if (didDrag) {
+                    event.preventDefault();
+                    let nextScroll = dragStartScroll - dx * 1.15;
+                    if (loopWidth > 0) {
+                        while (nextScroll >= loopWidth) nextScroll -= loopWidth;
+                        while (nextScroll < 1) nextScroll += loopWidth;
+                    }
+                    viewport.scrollLeft = nextScroll;
+                    subPixelScroll = viewport.scrollLeft;
+                }
+            };
+            const finishMouseDrag = () => {
+                if (!isPointerDragging) return;
+                isPointerDragging = false;
+                viewport.classList.remove('is-dragging');
+                if (didDrag) {
+                    pauseForUserActivity(1200);
+                    window.setTimeout(() => { galleryState.isDraggingStrip = false; }, 60);
+                } else {
+                    galleryState.isDraggingStrip = false;
+                }
+            };
+
+            const onKeyDown = event => {
+                if (event.key === 'ArrowRight') {
+                    pauseForUserActivity(1400);
+                    viewport.scrollBy({ left: 260, behavior: 'smooth' });
+                } else if (event.key === 'ArrowLeft') {
+                    pauseForUserActivity(1400);
+                    viewport.scrollBy({ left: -260, behavior: 'smooth' });
+                }
+            };
+
+            const onResize = () => { measureLoopWidth(); };
+
+            if (shell) {
+                shell.addEventListener('pointerenter', onPointerEnter);
+                shell.addEventListener('pointerleave', onPointerLeave);
+            }
+            viewport.addEventListener('focusin', onFocusIn);
+            viewport.addEventListener('focusout', onFocusOut);
+            viewport.addEventListener('wheel', onWheel, { passive: true });
+            viewport.addEventListener('touchstart', onTouchStart, { passive: true });
+            viewport.addEventListener('touchend', onTouchEnd, { passive: true });
+            viewport.addEventListener('touchcancel', onTouchEnd, { passive: true });
+            viewport.addEventListener('scroll', onScroll, { passive: true });
+            viewport.addEventListener('pointerdown', onPointerDown);
+            window.addEventListener('pointermove', onPointerMove);
+            window.addEventListener('pointerup', finishMouseDrag);
+            window.addEventListener('pointercancel', finishMouseDrag);
+            viewport.addEventListener('keydown', onKeyDown);
+            window.addEventListener('resize', onResize, { passive: true });
+
+            measureLoopWidth();
+            window.requestAnimationFrame(measureLoopWidth);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(measureLoopWidth);
+            }
+            rafId = window.requestAnimationFrame(tick);
+
+            galleryState.stripCleanup = () => {
+                window.cancelAnimationFrame(rafId);
+                window.clearTimeout(resumeTimer);
+                if (shell) {
+                    shell.removeEventListener('pointerenter', onPointerEnter);
+                    shell.removeEventListener('pointerleave', onPointerLeave);
+                }
+                viewport.removeEventListener('focusin', onFocusIn);
+                viewport.removeEventListener('focusout', onFocusOut);
+                viewport.removeEventListener('wheel', onWheel);
+                viewport.removeEventListener('touchstart', onTouchStart);
+                viewport.removeEventListener('touchend', onTouchEnd);
+                viewport.removeEventListener('touchcancel', onTouchEnd);
+                viewport.removeEventListener('scroll', onScroll);
+                viewport.removeEventListener('pointerdown', onPointerDown);
+                window.removeEventListener('pointermove', onPointerMove);
+                window.removeEventListener('pointerup', finishMouseDrag);
+                window.removeEventListener('pointercancel', finishMouseDrag);
+                viewport.removeEventListener('keydown', onKeyDown);
+                window.removeEventListener('resize', onResize);
+            };
+        }
+
+        function renderGalleryStrip(items) {
+            const viewport = document.getElementById('gallery-strip-viewport');
+            const track = document.getElementById('gallery-strip-track');
+            const status = document.getElementById('gallery-status');
+            if (!viewport || !track) return;
+
+            galleryState.items = items;
+            if (!items.length) {
+                track.replaceChildren();
+                if (status) {
+                    status.textContent = 'Gallery photos are being prepared.';
+                    status.hidden = false;
+                }
+                return;
+            }
+
+            if (status) status.hidden = true;
+            const fragment = document.createDocumentFragment();
+            const repeatSets = items.length < 4 ? 3 : 2;
+
+            for (let setIndex = 0; setIndex < repeatSets; setIndex += 1) {
+                const isClone = setIndex > 0;
+                items.forEach((item, index) => {
+                    fragment.appendChild(createGalleryCard(item, index, isClone));
+                });
+            }
+
+            track.replaceChildren(fragment);
+            buildGalleryModalPagination();
+            setupGalleryStripAutoScroll(viewport, track, items.length);
+        }
+
+        function buildGalleryModalPagination() {
+            const pagination = document.getElementById('gallery-modal-pagination');
+            if (!pagination) return;
+            const fragment = document.createDocumentFragment();
+            galleryState.items.forEach((item, index) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'gallery-modal-dot';
+                dot.setAttribute('role', 'tab');
+                dot.setAttribute('aria-label', `View photo ${index + 1} of ${galleryState.items.length}`);
+                dot.setAttribute('aria-selected', 'false');
+                dot.dataset.galleryDot = String(index);
+                dot.addEventListener('click', () => renderGalleryModalSlide(index, true));
+                fragment.appendChild(dot);
+            });
+            pagination.replaceChildren(fragment);
+        }
+
+        function renderGalleryModalSlide(index, animate) {
+            const items = galleryState.items;
+            if (!items.length) return;
+
+            const total = items.length;
+            const safeIndex = ((index % total) + total) % total;
+            galleryState.currentIndex = safeIndex;
+            const item = items[safeIndex];
+
+            const stage = document.getElementById('gallery-modal-stage');
+            const image = document.getElementById('gallery-modal-image');
+            const placeholder = document.getElementById('gallery-modal-placeholder');
+            const placeholderFile = document.getElementById('gallery-modal-placeholder-file');
+            const counter = document.getElementById('gallery-modal-counter');
+            const caption = document.getElementById('gallery-modal-caption');
+            const prevBtn = document.getElementById('gallery-modal-prev');
+            const nextBtn = document.getElementById('gallery-modal-next');
+            const pagination = document.getElementById('gallery-modal-pagination');
+
+            counter.textContent = `${String(safeIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+            caption.textContent = item.description || `Captured Moment ${String(safeIndex + 1).padStart(2, '0')}`;
+
+            const showNav = total > 1;
+            prevBtn.hidden = !showNav;
+            nextBtn.hidden = !showNav;
+            pagination.hidden = !showNav;
+
+            pagination.querySelectorAll('.gallery-modal-dot').forEach((dot, dotIdx) => {
+                const isActive = dotIdx === safeIndex;
+                dot.classList.toggle('is-active', isActive);
+                dot.setAttribute('aria-selected', String(isActive));
+            });
+
+            const showPlaceholder = () => {
+                image.hidden = true;
+                image.removeAttribute('src');
+                image.classList.remove('is-transitioning');
+                placeholder.hidden = false;
+                stage.classList.add('is-placeholder');
+                if (placeholderFile) {
+                    placeholderFile.textContent = item.image_file
+                        ? `${GALLERY_ASSET_BASE}${item.image_file}`
+                        : '';
+                }
+            };
+
+            const candidateSrc = item.resolvedSrc || (!item.imageMissing ? buildGalleryImageUrl(item.image_file) : '');
+            if (!candidateSrc) {
+                showPlaceholder();
+                return;
+            }
+
+            if (animate) image.classList.add('is-transitioning');
+            image.onload = () => {
+                if (galleryState.currentIndex !== safeIndex) return;
+                item.resolvedSrc = image.currentSrc || image.src;
+                item.imageMissing = false;
+                placeholder.hidden = true;
+                stage.classList.remove('is-placeholder');
+                image.hidden = false;
+                window.requestAnimationFrame(() => image.classList.remove('is-transitioning'));
+            };
+            image.onerror = () => {
+                if (galleryState.currentIndex !== safeIndex) return;
+                item.imageMissing = true;
+                showPlaceholder();
+            };
+            image.alt = item.description || `Aaron and Ram gallery photograph ${safeIndex + 1}`;
+            image.src = candidateSrc;
+            if (image.complete && image.naturalWidth > 0) {
+                image.onload();
+            }
+
+            // Preload adjacent photos for instant Next/Prev transitions
+            [items[(safeIndex - 1 + total) % total], items[(safeIndex + 1) % total]].forEach(adj => {
+                if (adj && adj.resolvedSrc && !adj._preloaded) {
+                    adj._preloaded = new Image();
+                    adj._preloaded.src = adj.resolvedSrc;
+                }
+            });
+        }
+
+        function openGalleryModal(index, trigger) {
+            const dialog = document.getElementById('gallery-modal');
+            if (!dialog || !galleryState.items.length) return;
+            galleryState.lastTrigger = trigger || null;
+            renderGalleryModalSlide(index, false);
+            lockPageScroll();
+            if (typeof dialog.showModal === 'function') {
+                if (!dialog.open) dialog.showModal();
+            } else {
+                dialog.setAttribute('open', '');
+            }
+        }
+
+        function closeGalleryModal() {
+            const dialog = document.getElementById('gallery-modal');
+            if (!dialog) return;
+            if (typeof dialog.close === 'function') {
+                if (dialog.open) dialog.close();
+            } else {
+                dialog.removeAttribute('open');
+                unlockPageScrollIfNoPopup();
+            }
+        }
+
+        function setupGalleryModal() {
+            const dialog = document.getElementById('gallery-modal');
+            if (!dialog) return;
+            const closeBtn = dialog.querySelector('.gallery-modal-close');
+            const prevBtn = document.getElementById('gallery-modal-prev');
+            const nextBtn = document.getElementById('gallery-modal-next');
+            const media = document.getElementById('gallery-modal-media');
+
+            closeBtn.addEventListener('click', closeGalleryModal);
+            prevBtn.addEventListener('click', () => renderGalleryModalSlide(galleryState.currentIndex - 1, true));
+            nextBtn.addEventListener('click', () => renderGalleryModalSlide(galleryState.currentIndex + 1, true));
+
+            dialog.addEventListener('click', event => {
+                if (event.target === dialog) closeGalleryModal();
+            });
+
+            dialog.addEventListener('keydown', event => {
+                if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    renderGalleryModalSlide(galleryState.currentIndex - 1, true);
+                } else if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    renderGalleryModalSlide(galleryState.currentIndex + 1, true);
+                }
+            });
+
+            // Touch swipe left / right on the photo inside the modal
+            let touchStartX = null;
+            let touchStartY = null;
+            media.addEventListener('touchstart', event => {
+                if (event.touches.length !== 1) return;
+                touchStartX = event.touches[0].clientX;
+                touchStartY = event.touches[0].clientY;
+            }, { passive: true });
+            media.addEventListener('touchend', event => {
+                if (touchStartX === null || !event.changedTouches.length) return;
+                const dx = event.changedTouches[0].clientX - touchStartX;
+                const dy = event.changedTouches[0].clientY - touchStartY;
+                touchStartX = null;
+                touchStartY = null;
+                if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+                    renderGalleryModalSlide(galleryState.currentIndex + (dx < 0 ? 1 : -1), true);
+                }
+            }, { passive: true });
+
+            dialog.addEventListener('close', () => {
+                if (galleryState.lastTrigger && typeof galleryState.lastTrigger.focus === 'function' && galleryState.lastTrigger.tabIndex !== -1) {
+                    galleryState.lastTrigger.focus({ preventScroll: true });
+                }
+                galleryState.lastTrigger = null;
+                unlockPageScrollIfNoPopup();
+            });
+        }
+
+        async function loadGallery() {
+            const apiIsConfigured = GALLERY_API_URL.startsWith('https://script.google.com/');
+            let loadedItems = [];
+
+            if (apiIsConfigured) {
+                try {
+                    const separator = GALLERY_API_URL.includes('?') ? '&' : '?';
+                    const response = await fetch(`${GALLERY_API_URL}${separator}action=gallery`, {
+                        method: 'GET',
+                        cache: 'no-store'
+                    });
+                    if (!response.ok) throw new Error('The Gallery endpoint returned an error.');
+                    const result = await response.json();
+                    if (result && result.success && Array.isArray(result.data)) {
+                        loadedItems = normalizeGalleryRows(result.data);
+                    }
+                } catch (error) {
+                    console.warn('Could not load Gallery from Apps Script, using starter gallery items:', error);
+                }
+            }
+
+            if (!loadedItems.length) {
+                loadedItems = normalizeGalleryRows(GALLERY_FALLBACK_ITEMS);
+            }
+
+            renderGalleryStrip(loadedItems);
+        }
+
         loadOurStory();
         setupOurStoryPhotoDialog();
         setupPartyPhotoPlaceholders();
         setupSecondarySponsorCards();
         loadWeddingPartyDetails();
+        setupGalleryModal();
+        loadGallery();
         setupAccommodationDialog();
         loadAccommodationDetails();
         setupDressCodeCards();
@@ -3060,6 +3932,7 @@
         setupMusicPlayer();
         setupRsvpKeyboardVisibility();
         setupBackToTopVisibility();
+        setupWeddingPetals();
 
     </script>
 </body>
