@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wedding of Aaron & Ram</title>
     <link rel="icon" type="image/svg+xml" href="assets/monogram/monogram-themed.svg">
-    <link rel="stylesheet" href="style.css?v=69">
+    <link rel="stylesheet" href="style.css?v=71">
 </head>
 <body class="invitation-loading">
 
@@ -36,59 +36,62 @@
     <div class="invitation-loader" id="invitation-loader" role="dialog" aria-modal="true" aria-label="Wedding invitation loading screen">
         <div class="invitation-loader-backdrop" aria-hidden="true"></div>
         <div class="invitation-curtains" aria-hidden="true">
+            <canvas id="invitation-curtain-canvas" class="invitation-curtain-canvas" aria-hidden="true"></canvas>
             <span class="invitation-curtain invitation-curtain-left">
                 <span class="invitation-curtain-fabric"></span>
-                <span class="invitation-curtain-tie invitation-curtain-tie-left"><span class="invitation-curtain-bow"></span></span>
             </span>
             <span class="invitation-curtain invitation-curtain-right">
                 <span class="invitation-curtain-fabric"></span>
-                <span class="invitation-curtain-tie invitation-curtain-tie-right"><span class="invitation-curtain-bow"></span></span>
             </span>
         </div>
-        <div class="invitation-loader-monogram" id="invitation-loader-monogram">
-            <span class="invitation-loader-halo" aria-hidden="true"></span>
-            <svg class="site-monogram invitation-loader-svg" viewBox="0 0 2500 2500" role="img" aria-label="Aaron and Ram monogram">
-                <defs>
-                    <mask id="loader-ring-sweep-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2500" height="2500">
-                        <rect width="2500" height="2500" fill="#000"/>
-                        <circle class="loader-ring-sweep-circle" cx="1250" cy="1250" r="1100" fill="none" stroke="#fff" stroke-width="340"/>
-                    </mask>
-                    <mask id="loader-foil-shape-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2500" height="2500">
-                        <g fill="#fff">
-                            <use href="#monogram-ring-geom"/>
-                            <use href="#monogram-letter-geom"/>
-                        </g>
-                    </mask>
-                    <linearGradient id="loader-gold-foil-grad" x1="0%" y1="0%" x2="100%" y2="35%">
-                        <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0"/>
-                        <stop offset="38%" stop-color="#F6DFB7" stop-opacity="0.72"/>
-                        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.96"/>
-                        <stop offset="62%" stop-color="#D9B57C" stop-opacity="0.72"/>
-                        <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
-                    </linearGradient>
-                </defs>
-                <g class="loader-ring-layer" mask="url(#loader-ring-sweep-mask)">
-                    <use href="#monogram-ring-geom" style="fill: var(--monogram-ring-color, #C19A6B);"/>
-                </g>
-                <g class="loader-letters-layer">
-                    <use href="#monogram-letter-geom" style="fill: var(--monogram-letter-color, #2C1E17);"/>
-                </g>
-                <g class="loader-shimmer-layer" mask="url(#loader-foil-shape-mask)">
-                    <rect class="loader-shimmer-bar" x="-400" y="-400" width="1400" height="3300" fill="url(#loader-gold-foil-grad)"/>
-                </g>
-            </svg>
-        </div>
-        <div class="invitation-loader-content" id="invitation-loader-content">
-            <span class="invitation-loader-divider" aria-hidden="true"></span>
-            <p class="invitation-loader-names">Aaron &amp; Ram</p>
-            <time datetime="2027-07-28">July 28, 2027</time>
-            <div class="invitation-loader-progress" id="invitation-loader-progress" role="progressbar" aria-label="Loading invitation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                <span></span>
+        <div class="invitation-loader-stage">
+            <div class="invitation-loader-monogram" id="invitation-loader-monogram">
+                <span class="invitation-loader-halo" aria-hidden="true"></span>
+                <svg class="site-monogram invitation-loader-svg" viewBox="0 0 2500 2500" role="img" aria-label="Aaron and Ram monogram">
+                    <defs>
+                        <mask id="loader-ring-sweep-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2500" height="2500">
+                            <rect width="2500" height="2500" fill="#000"/>
+                            <circle class="loader-ring-sweep-circle" cx="1250" cy="1250" r="1100" fill="none" stroke="#fff" stroke-width="340"/>
+                        </mask>
+                        <mask id="loader-foil-shape-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="2500" height="2500">
+                            <g fill="#fff">
+                                <use href="#monogram-ring-geom"/>
+                                <use href="#monogram-letter-geom"/>
+                            </g>
+                        </mask>
+                        <linearGradient id="loader-gold-foil-grad" x1="0%" y1="0%" x2="100%" y2="35%">
+                            <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0"/>
+                            <stop offset="38%" stop-color="#F6DFB7" stop-opacity="0.72"/>
+                            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+                            <stop offset="62%" stop-color="#D9B57C" stop-opacity="0.72"/>
+                            <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <g class="loader-ring-layer" mask="url(#loader-ring-sweep-mask)">
+                        <use href="#monogram-ring-geom" style="fill: var(--monogram-ring-color, #C19A6B);"/>
+                    </g>
+                    <g class="loader-letters-layer">
+                        <use href="#monogram-letter-geom" style="fill: var(--monogram-letter-color, #2C1E17);"/>
+                    </g>
+                    <g class="loader-shimmer-layer" mask="url(#loader-foil-shape-mask)">
+                        <rect class="loader-shimmer-bar" x="-400" y="-400" width="1400" height="3300" fill="url(#loader-gold-foil-grad)"/>
+                    </g>
+                </svg>
             </div>
-            <p class="invitation-loader-open" id="invitation-loader-open" hidden>
-                <span class="invitation-loader-arrow" aria-hidden="true">↑</span>
-                <span>Swipe up to open invitation</span>
-            </p>
+            <div class="invitation-loader-content" id="invitation-loader-content">
+                <span class="invitation-loader-divider" aria-hidden="true"></span>
+                <p class="invitation-loader-names">Aaron &amp; Ram</p>
+                <time datetime="2027-07-28">July 28, 2027</time>
+                <div class="invitation-loader-action">
+                    <div class="invitation-loader-progress" id="invitation-loader-progress" role="progressbar" aria-label="Loading invitation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <span></span>
+                    </div>
+                    <button type="button" class="invitation-loader-open" id="invitation-loader-open" hidden>
+                        <span class="invitation-loader-arrow" aria-hidden="true">↑</span>
+                        <span>Swipe up or tap to open</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1461,8 +1464,317 @@
             });
         }
 
+        function createWeddingCurtainEngine(canvas, loader) {
+            if (!canvas || !loader) return null;
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (reducedMotion.matches) return null;
+
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return null;
+
+            // Build a lightweight tiled silk/linen micro-weave texture once offscreen.
+            const weaveTile = document.createElement('canvas');
+            weaveTile.width = 96;
+            weaveTile.height = 96;
+            const wCtx = weaveTile.getContext('2d');
+            if (wCtx) {
+                wCtx.clearRect(0, 0, 96, 96);
+                for (let y = 0; y < 96; y += 3) {
+                    wCtx.fillStyle = y % 6 === 0 ? 'rgba(139, 69, 19, 0.024)' : 'rgba(255, 255, 255, 0.038)';
+                    wCtx.fillRect(0, y, 96, 1);
+                }
+                for (let x = 0; x < 96; x += 4) {
+                    wCtx.fillStyle = x % 8 === 0 ? 'rgba(139, 69, 19, 0.018)' : 'rgba(255, 253, 249, 0.028)';
+                    wCtx.fillRect(x, 0, 1, 96);
+                }
+            }
+            const weavePattern = ctx.createPattern(weaveTile, 'repeat');
+
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+            let cols = 40;
+            let rows = 18;
+            let rafId = 0;
+            let destroyed = false;
+            let startTime = performance.now();
+            let openStartedAt = null;
+            let gestureTension = 0;
+            let smoothTension = 0;
+
+            const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+            const smoothstep = (edge0, edge1, x) => {
+                const t = clamp01((x - edge0) / (edge1 - edge0));
+                return t * t * (3 - 2 * t);
+            };
+            // Strong, heavy-silk ease-in-out curve with zero bounce.
+            const silkPullEase = t => {
+                const x = clamp01(t);
+                return x < 0.5
+                    ? 4 * x * x * x
+                    : 1 - Math.pow(-2 * x + 2, 3) / 2;
+            };
+
+            const resize = () => {
+                width = Math.max(1, window.innerWidth);
+                height = Math.max(1, window.innerHeight);
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                cols = width <= 600 ? 36 : 56;
+                rows = width <= 600 ? 14 : 18;
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            };
+
+            const evaluateFoldZ = (u, v, sideSign, compression, wavePhase, motionEnergy, idlePhase) => {
+                // Lush, generous organic vertical ballroom pleats (~5.25 full folds per side)
+                const basePhase = u * Math.PI * 10.5 + sideSign * 0.28;
+                const organicMod =
+                    0.30 * Math.sin(u * Math.PI * 3.8 + 0.75 * sideSign) +
+                    0.15 * Math.cos(u * Math.PI * 2.1 - 0.45);
+                // Deeper folds as pleats compress together
+                const amp = (1 + compression * 0.68) * (1 + 0.14 * Math.exp(-v * 6.0));
+                // Subtle air-draft breathing along lower drape while closed
+                const idleBreath = (1 - compression) * Math.sin(idlePhase * 0.85 + u * 3.6 + v * 1.3) * (0.04 + 0.08 * v);
+                // Travelling secondary cloth ripple during pull
+                const ripple = motionEnergy * Math.sin(u * Math.PI * 5.6 - wavePhase) * (0.28 + 0.72 * v) * 0.44;
+                return Math.sin(basePhase + organicMod) * amp + idleBreath + ripple;
+            };
+
+            const computeGrid = (side, pullMain, tug, wavePhase, motionEnergy, idlePhase) => {
+                const isLeft = side === 'left';
+                const sideSign = isLeft ? 1 : -1;
+                const halfW = width * 0.5;
+                const gridX = new Float32Array((rows + 1) * (cols + 1));
+                const gridY = new Float32Array((rows + 1) * (cols + 1));
+                const gridZ = new Float32Array((rows + 1) * (cols + 1));
+
+                // Final gathered curtain width resting neatly at outer wings
+                const gatheredRatio = width <= 600 ? 0.075 : 0.065;
+
+                for (let r = 0; r <= rows; r += 1) {
+                    const v = r / rows;
+                    // Physical gravity & inertia: top track leads slightly, mid-belly curves gracefully, heavy floor hem trails
+                    const sinPull = Math.sin(pullMain * Math.PI);
+                    const bellyAdvance = Math.sin(v * Math.PI) * 0.085 * sinPull;
+                    const bottomLag = Math.pow(v, 1.55) * 0.165 * sinPull;
+                    const tugRipple = tug * (0.016 + 0.022 * Math.sin(v * Math.PI));
+                    const rowPull = clamp01(pullMain + bellyAdvance - bottomLag + tugRipple);
+
+                    // Effective span from outer anchor (u=0) to inner curved hem (u=1)
+                    const span = halfW * (1 - rowPull * (1 - gatheredRatio));
+                    // Subtle vertical hem lift as curtain gathers
+                    const baseY = v * height;
+
+                    for (let c = 0; c <= cols; c += 1) {
+                        const u = c / cols;
+                        // Accordion ring compression: outer pleats bunch tighter as curtain pulls open
+                        const accordionExp = 1 - 0.30 * rowPull;
+                        const compressedU = Math.pow(u, accordionExp);
+
+                        const z = evaluateFoldZ(u, v, sideSign, rowPull, wavePhase, motionEnergy, idlePhase);
+                        // Gentle secondary lateral sway in fabric folds during motion
+                        const foldSway = motionEnergy * Math.sin(v * Math.PI * 1.4 - wavePhase * 0.65) * u * (halfW * 0.018);
+                        const distFromOuter = compressedU * span + foldSway;
+                        const x = isLeft ? distFromOuter : width - distFromOuter;
+
+                        // Subtle realistic scalloped bottom hem depth following each 3D fold
+                        const hemLift = Math.pow(v, 3) * (z * 3.2 - rowPull * 10 * u);
+                        const idx = r * (cols + 1) + c;
+                        gridX[idx] = x;
+                        gridY[idx] = baseY + hemLift;
+                        gridZ[idx] = z;
+                    }
+                }
+                return { gridX, gridY, gridZ };
+            };
+
+            const drawCurtainPanel = (side, pullMain, tug, wavePhase, motionEnergy, idlePhase) => {
+                const isLeft = side === 'left';
+                const { gridX, gridY, gridZ } = computeGrid(side, pullMain, tug, wavePhase, motionEnergy, idlePhase);
+                const stride = cols + 1;
+
+                // 1. Build outer silhouette path of the panel (for cast shadow + texture clip)
+                const traceSilhouette = () => {
+                    ctx.beginPath();
+                    const anchorX = isLeft ? -8 : width + 8;
+                    ctx.moveTo(anchorX, -8);
+                    ctx.lineTo(gridX[cols], gridY[cols] - 8);
+                    for (let r = 0; r <= rows; r += 1) {
+                        const idx = r * stride + cols;
+                        ctx.lineTo(gridX[idx], gridY[idx]);
+                    }
+                    ctx.lineTo(gridX[rows * stride + cols], height + 18);
+                    ctx.lineTo(anchorX, height + 18);
+                    ctx.closePath();
+                };
+
+                // Soft feathered cast shadow onto the revealed wedding hero behind the parting cloth
+                if (pullMain > 0.008 || tug > 0.05) {
+                    ctx.save();
+                    traceSilhouette();
+                    ctx.shadowColor = `rgba(44, 30, 23, ${0.22 * clamp01(pullMain * 2.5 + tug * 0.35)})`;
+                    ctx.shadowBlur = width <= 600 ? 18 : 28;
+                    ctx.shadowOffsetX = isLeft ? 8 : -8;
+                    ctx.shadowOffsetY = 2;
+                    ctx.fillStyle = '#F5EDE2';
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // 2. Compute smooth per-vertex 3D silk lighting across every column edge (Gouraud shading)
+                const midRow = Math.floor(rows * 0.5);
+                const slopeScale = (width * 0.5) / cols;
+                const edgeColors = new Array(cols + 1);
+                for (let c = 0; c <= cols; c += 1) {
+                    const cPrev = Math.max(0, c - 1);
+                    const cNext = Math.min(cols, c + 1);
+                    const dx = Math.abs(gridX[midRow * stride + cNext] - gridX[midRow * stride + cPrev]) || 1;
+                    const dz = gridZ[midRow * stride + cNext] - gridZ[midRow * stride + cPrev];
+                    const zVal = gridZ[midRow * stride + c];
+
+                    // Continuous 3D cylindrical surface normal (steepens organically as folds compress!)
+                    const normalX = (dz / Math.max(3, dx)) * (slopeScale * 0.65) * (isLeft ? 1 : -1);
+                    const clampedNormal = Math.max(-1, Math.min(1, normalX));
+
+                    // Warm ceremony directional lighting: luminous ivory crests -> champagne midtone -> soft taupe valleys
+                    const keyLight = clampedNormal * 0.52 + zVal * 0.36;
+                    const compressionDeepen = pullMain * 0.24;
+                    const lit = clamp01(0.60 + keyLight * 0.36 - compressionDeepen * (1 - clamp01(zVal * 0.5 + 0.5)));
+                    const sheen = Math.pow(clamp01(zVal * 0.5 + 0.5), 2.6) * 0.13;
+                    const tColor = clamp01(lit + sheen);
+
+                    // Warm Silk Palette: Soft taupe valley (202, 185, 165) -> Champagne (245, 237, 226) -> Ivory highlight (255, 253, 250)
+                    let rCol, gCol, bCol;
+                    if (tColor < 0.54) {
+                        const k = tColor / 0.54;
+                        rCol = Math.round(202 + (245 - 202) * k);
+                        gCol = Math.round(185 + (237 - 185) * k);
+                        bCol = Math.round(165 + (226 - 165) * k);
+                    } else {
+                        const k = (tColor - 0.54) / 0.46;
+                        rCol = Math.round(245 + (255 - 245) * k);
+                        gCol = Math.round(237 + (253 - 237) * k);
+                        bCol = Math.round(226 + (250 - 226) * k);
+                    }
+                    edgeColors[c] = `rgb(${rCol},${gCol},${bCol})`;
+                }
+
+                // Render smooth Gouraud-shaded pleated cloth strips column-by-column
+                const overlap = isLeft ? 0.85 : -0.85;
+                for (let c = 0; c < cols; c += 1) {
+                    const xA = gridX[midRow * stride + c];
+                    const xB = gridX[midRow * stride + (c + 1)];
+                    const stripGrad = ctx.createLinearGradient(xA, 0, xB, 0);
+                    stripGrad.addColorStop(0, edgeColors[c]);
+                    stripGrad.addColorStop(1, edgeColors[c + 1]);
+
+                    ctx.beginPath();
+                    ctx.moveTo(gridX[c], -6);
+                    for (let r = 0; r <= rows; r += 1) {
+                        ctx.lineTo(gridX[r * stride + c], gridY[r * stride + c]);
+                    }
+                    ctx.lineTo(gridX[rows * stride + c], height + 18);
+                    ctx.lineTo(gridX[rows * stride + (c + 1)] + overlap, height + 18);
+                    for (let r = rows; r >= 0; r -= 1) {
+                        ctx.lineTo(gridX[r * stride + (c + 1)] + overlap, gridY[r * stride + (c + 1)]);
+                    }
+                    ctx.lineTo(gridX[c + 1] + overlap, -6);
+                    ctx.closePath();
+
+                    ctx.fillStyle = stripGrad;
+                    ctx.fill();
+                }
+
+                // 3. Composite top valance depth, bottom hem gravity shadow & woven silk micro-texture
+                ctx.save();
+                traceSilhouette();
+                ctx.clip();
+                const verticalDepthGrad = ctx.createLinearGradient(0, 0, 0, height);
+                verticalDepthGrad.addColorStop(0, 'rgba(110, 78, 52, 0.13)');
+                verticalDepthGrad.addColorStop(0.14, 'rgba(110, 78, 52, 0.0)');
+                verticalDepthGrad.addColorStop(0.84, 'rgba(110, 78, 52, 0.0)');
+                verticalDepthGrad.addColorStop(1, 'rgba(92, 66, 44, 0.10)');
+                ctx.fillStyle = verticalDepthGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                if (weavePattern) {
+                    ctx.globalAlpha = 0.52;
+                    ctx.fillStyle = weavePattern;
+                    ctx.fillRect(0, 0, width, height);
+                }
+                ctx.restore();
+
+                // 4. Delicate champagne-gold inner hem seam (subtle thickness & crisp 50% center when closed)
+                ctx.save();
+                ctx.beginPath();
+                for (let r = 0; r <= rows; r += 1) {
+                    const idx = r * stride + cols;
+                    if (r === 0) ctx.moveTo(gridX[idx], gridY[idx]);
+                    else ctx.lineTo(gridX[idx], gridY[idx]);
+                }
+                ctx.lineWidth = 1.15;
+                ctx.strokeStyle = `rgba(193, 154, 107, ${0.42 - pullMain * 0.16})`;
+                ctx.stroke();
+                ctx.restore();
+            };
+
+            const renderFrame = now => {
+                if (destroyed) return;
+                const idlePhase = (now - startTime) * 0.001;
+                smoothTension += (gestureTension - smoothTension) * 0.16;
+
+                let pullMain = smoothTension * 0.085;
+                let tug = smoothTension * 0.55;
+                let motionEnergy = smoothTension * 0.25;
+                let wavePhase = idlePhase * 2.1;
+
+                if (openStartedAt !== null) {
+                    const elapsed = (now - openStartedAt) * 0.001;
+                    // Stage 1 (0 -> 0.22s): Subtle initial fabric tug & anticipation
+                    tug = smoothstep(0, 0.22, elapsed) * (1 - smoothstep(0.22, 0.52, elapsed));
+                    // Stage 2 (0.18s -> 1.72s): Smooth physical outward gather with accordion compression
+                    const rawPull = clamp01((elapsed - 0.18) / 1.54);
+                    pullMain = Math.max(pullMain, silkPullEase(rawPull));
+                    // Stage 3: Damped secondary fabric ripple decaying naturally into stable gather
+                    motionEnergy = Math.sin(rawPull * Math.PI) * 0.95 + tug * 0.32;
+                    wavePhase = elapsed * 5.8;
+                }
+
+                ctx.clearRect(0, 0, width, height);
+                drawCurtainPanel('left', pullMain, tug, wavePhase, motionEnergy, idlePhase);
+                drawCurtainPanel('right', pullMain, tug, wavePhase, motionEnergy, idlePhase);
+
+                rafId = window.requestAnimationFrame(renderFrame);
+            };
+
+            const onResize = () => resize();
+            window.addEventListener('resize', onResize, { passive: true });
+            resize();
+            loader.classList.add('has-cloth-canvas');
+            rafId = window.requestAnimationFrame(renderFrame);
+
+            return {
+                setGestureTension(ratio) {
+                    gestureTension = clamp01(ratio);
+                },
+                startOpening() {
+                    if (openStartedAt === null) {
+                        openStartedAt = performance.now();
+                    }
+                },
+                destroy() {
+                    if (destroyed) return;
+                    destroyed = true;
+                    window.cancelAnimationFrame(rafId);
+                    window.removeEventListener('resize', onResize);
+                }
+            };
+        }
+
         function setupInvitationLoader() {
             const loader = document.getElementById('invitation-loader');
+            const curtainCanvas = document.getElementById('invitation-curtain-canvas');
             const logo = document.getElementById('invitation-loader-monogram');
             const content = document.getElementById('invitation-loader-content');
             const progress = document.getElementById('invitation-loader-progress');
@@ -1475,6 +1787,8 @@
                 loader?.remove();
                 return;
             }
+
+            const curtainEngine = createWeddingCurtainEngine(curtainCanvas, loader);
 
             let pageReady = false;
             let invitationOpening = false;
@@ -1493,19 +1807,28 @@
             const updateLogoTarget = () => {
                 const target = navLogo.getBoundingClientRect();
                 const nav = document.getElementById('navbar').getBoundingClientRect();
-                const logoStyle = getComputedStyle(logo);
-                const startWidth = Number.parseFloat(logoStyle.width) || logo.getBoundingClientRect().width || 1;
-                const startHeight = Number.parseFloat(logoStyle.height) || logo.getBoundingClientRect().height || 1;
+                const prevX = logo.style.getPropertyValue('--invitation-logo-x');
+                const prevY = logo.style.getPropertyValue('--invitation-logo-y');
+                const prevScale = logo.style.getPropertyValue('--invitation-logo-scale');
+                logo.style.setProperty('--invitation-logo-x', '0px');
+                logo.style.setProperty('--invitation-logo-y', '0px');
+                logo.style.setProperty('--invitation-logo-scale', '1');
+                const logoRect = logo.getBoundingClientRect();
+                if (prevX) logo.style.setProperty('--invitation-logo-x', prevX); else logo.style.removeProperty('--invitation-logo-x');
+                if (prevY) logo.style.setProperty('--invitation-logo-y', prevY); else logo.style.removeProperty('--invitation-logo-y');
+                if (prevScale) logo.style.setProperty('--invitation-logo-scale', prevScale); else logo.style.removeProperty('--invitation-logo-scale');
+
+                const startWidth = logoRect.width || 1;
+                const startHeight = logoRect.height || 1;
+                const startCenterX = logoRect.left + startWidth / 2;
+                const startCenterY = logoRect.top + startHeight / 2;
                 const targetWidth = target.width || 44;
                 const targetHeight = target.height || 44;
                 const targetCenterX = target.width ? target.left + target.width / 2 : window.innerWidth / 2;
                 const targetCenterY = target.height ? target.top + target.height / 2 : nav.top + nav.height / 2;
                 const targetScale = Math.min(targetWidth / startWidth, targetHeight / startHeight);
-                const targetX = targetCenterX - window.innerWidth / 2;
-                const logoStartCenterY = Number.parseFloat(logoStyle.top);
-                const targetY = targetCenterY - logoStartCenterY;
-                logo.dataset.targetX = String(targetX);
-                logo.dataset.targetY = String(targetY);
+                logo.dataset.targetX = String(targetCenterX - startCenterX);
+                logo.dataset.targetY = String(targetCenterY - startCenterY);
                 logo.dataset.targetScale = String(targetScale);
             };
 
@@ -1516,7 +1839,8 @@
                 logo.style.setProperty('--invitation-logo-y', `${Number(logo.dataset.targetY || 0) * ratio}px`);
                 logo.style.setProperty('--invitation-logo-scale', `${1 + (Number(logo.dataset.targetScale || 0.3) - 1) * ratio}`);
                 content.style.opacity = String(Math.max(0, 1 - ratio / 0.5));
-                content.style.transform = `translate(-50%, ${-22 * ratio}px)`;
+                content.style.transform = `translateY(${-22 * ratio}px)`;
+                if (curtainEngine) curtainEngine.setGestureTension(ratio);
             };
 
             const finishLoading = () => {
@@ -1564,6 +1888,7 @@
                 loader.classList.remove('is-pointer-swiping', 'is-wheel-scrolling');
                 loader.classList.add('is-finishing');
                 loader.classList.add('is-curtains-opening');
+                if (curtainEngine) curtainEngine.startOpening();
                 document.dispatchEvent(new Event('invitation:open'));
                 window.requestAnimationFrame(() => {
                     revealProgress = 1;
@@ -1571,16 +1896,20 @@
                     logo.style.setProperty('--invitation-logo-y', `${Number(logo.dataset.targetY || 0)}px`);
                     logo.style.setProperty('--invitation-logo-scale', String(Number(logo.dataset.targetScale || 0.3)));
                     content.style.opacity = '0';
-                    content.style.transform = 'translate(-50%, -22px)';
+                    content.style.transform = 'translateY(-22px)';
                 });
 
+                const dismissDelay = curtainEngine ? 1920 : 120;
                 window.setTimeout(() => {
                     loader.classList.add('is-dismissed');
                     document.body.classList.remove('invitation-loading');
                     document.documentElement.classList.remove('invitation-loading');
                     document.dispatchEvent(new Event('invitation:opened'));
-                    window.setTimeout(() => loader.remove(), 220);
-                }, 1350);
+                    window.setTimeout(() => {
+                        if (curtainEngine) curtainEngine.destroy();
+                        loader.remove();
+                    }, 340);
+                }, dismissDelay);
             };
 
             const progressFromGesture = amount => {
@@ -1597,8 +1926,15 @@
                 });
             };
 
+            openButton.addEventListener('click', () => {
+                if (!pageReady || invitationOpening) return;
+                updateLogoTarget();
+                beginOpening();
+            });
+
             loader.addEventListener('pointerdown', event => {
                 if (event.button !== 0 || invitationOpening) return;
+                if (event.target instanceof Element && event.target.closest('#invitation-loader-open')) return;
                 cancelReset();
                 loader.classList.remove('is-wheel-scrolling');
                 loader.classList.add('is-pointer-swiping');

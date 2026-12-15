@@ -105,12 +105,12 @@ body.invitation-loading {
 .invitation-loader-backdrop {
     position: absolute;
     inset: 0;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.975), rgba(247, 249, 248, 0.94));
+    background: linear-gradient(145deg, rgba(253, 251, 247, 0.985), rgba(247, 242, 235, 0.95));
     opacity: 1;
     will-change: opacity;
 }
 
-/* White curtain panels with subtle idle motion and a delayed opening. */
+/* Ivory Silk Grand Drape — physics-driven 3D cloth canvas + exact 50/50 CSS fallback. */
 .invitation-curtains {
     position: fixed;
     z-index: 1;
@@ -119,23 +119,40 @@ body.invitation-loading {
     pointer-events: none;
 }
 
+.invitation-curtain-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 320ms ease;
+}
+
+.invitation-loader.has-cloth-canvas .invitation-curtain {
+    display: none;
+}
+
 .invitation-curtain {
     position: absolute;
-    top: -1%;
-    bottom: -1%;
-    width: 52%;
-    overflow: visible;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    overflow: hidden;
     will-change: transform;
 }
 
 .invitation-curtain-left {
     left: 0;
     transform-origin: left center;
+    border-right: 1px solid rgba(193, 154, 107, 0.38);
 }
 
 .invitation-curtain-right {
     right: 0;
     transform-origin: right center;
+    border-left: 1px solid rgba(193, 154, 107, 0.38);
 }
 
 .invitation-curtain-fabric {
@@ -145,16 +162,16 @@ body.invitation-loading {
     background:
         repeating-linear-gradient(
             90deg,
-            rgba(205, 214, 216, 0.28) 0%,
-            rgba(255, 255, 255, 0.88) 5%,
-            rgba(224, 230, 231, 0.20) 11%,
-            rgba(255, 255, 255, 0.96) 18%,
-            rgba(213, 221, 222, 0.24) 25%
+            rgba(210, 180, 140, 0.16) 0%,
+            rgba(255, 253, 249, 0.92) 6%,
+            rgba(232, 218, 200, 0.22) 13%,
+            rgba(255, 255, 255, 0.96) 20%,
+            rgba(214, 194, 170, 0.18) 28%
         ),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(246, 248, 247, 0.97));
-    box-shadow: inset 0 0 52px rgba(65, 78, 86, 0.075);
-    overflow: hidden;
-    will-change: transform, background-position;
+        linear-gradient(180deg, #FDFBF7 0%, #F5EDE2 100%);
+    background-size: 140% 100%, 100% 100%;
+    box-shadow: inset 0 0 48px rgba(139, 69, 19, 0.065);
+    will-change: background-position;
 }
 
 .invitation-curtain-left .invitation-curtain-fabric {
@@ -166,117 +183,51 @@ body.invitation-loading {
 }
 
 @keyframes invitationCurtainSwayLeft {
-    from { transform: translateX(0) scaleX(1); background-position: 0 0, center; }
-    to { transform: translateX(12px) scaleX(1.025); background-position: 18px 0, center; }
+    from { background-position: 0% 0%, center; }
+    to { background-position: 10% 0%, center; }
 }
 
 @keyframes invitationCurtainSwayRight {
-    from { transform: translateX(0) scaleX(1); background-position: 0 0, center; }
-    to { transform: translateX(-12px) scaleX(1.025); background-position: -18px 0, center; }
+    from { background-position: 100% 0%, center; }
+    to { background-position: 90% 0%, center; }
 }
 
 .invitation-loader.is-curtains-opening .invitation-curtain {
-    transition: transform 620ms cubic-bezier(0.62, 0.02, 0.38, 1) 730ms;
+    transition: transform 680ms cubic-bezier(0.62, 0.02, 0.38, 1) 700ms;
 }
 
 .invitation-loader.is-curtains-opening .invitation-curtain-fabric { animation: none; }
 
-.invitation-curtain-tie {
-    position: absolute;
-    z-index: 2;
-    top: 53%;
-    width: clamp(48px, 9vw, 78px);
-    height: 30px;
-    border-radius: 999px;
-    filter: drop-shadow(0 1px 2px rgba(59, 68, 72, 0.18));
-    animation: invitationTieSway 4.2s ease-in-out infinite alternate;
-    transition: transform 130ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.invitation-curtain-tie-left { right: -3px; }
-.invitation-curtain-tie-right { left: -3px; transform: scaleX(-1); }
-
-.invitation-curtain-tie::before {
-    position: absolute;
-    top: 50%;
-    right: 5px;
-    left: 0;
-    height: 2px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, rgba(169, 153, 121, 0.2), #c6b58f 70%, #e2d6bb);
-    content: '';
-    transform: translateY(-50%) rotate(-8deg);
-}
-
-.invitation-curtain-bow {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #c6b58f;
-    transform: translateY(-50%);
-}
-
-.invitation-curtain-bow::before,
-.invitation-curtain-bow::after {
-    position: absolute;
-    top: 50%;
-    width: 14px;
-    height: 10px;
-    border: 1.5px solid #b9a782;
-    border-radius: 70% 25% 70% 25%;
-    content: '';
-}
-
-.invitation-curtain-bow::before {
-    right: 3px;
-    transform: translateY(-50%) rotate(28deg);
-}
-
-.invitation-curtain-bow::after {
-    right: 3px;
-    transform: translateY(-50%) rotate(-28deg) scaleY(-1);
-}
-
-@keyframes invitationTieSway {
-    from { margin-top: -2px; }
-    to { margin-top: 3px; }
-}
-
-.invitation-loader.is-curtains-opening .invitation-curtain-tie {
-    animation: none;
-}
-
-.invitation-loader.is-curtains-opening .invitation-curtain-tie-left {
-    transform: translateX(-13px);
-    transition-delay: 600ms;
-}
-
-.invitation-loader.is-curtains-opening .invitation-curtain-tie-right {
-    transform: translateX(13px) scaleX(-1);
-    transition-delay: 600ms;
-}
-
 .invitation-loader.is-curtains-opening .invitation-curtain-left {
-    transform: translateX(-105%) rotateY(8deg);
+    transform: translateX(-104%) rotateY(6deg);
 }
 
 .invitation-loader.is-curtains-opening .invitation-curtain-right {
-    transform: translateX(105%) rotateY(-8deg);
+    transform: translateX(104%) rotateY(-6deg);
+}
+
+.invitation-loader-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 2.2vh, 22px);
+    padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+    text-align: center;
+    pointer-events: none;
 }
 
 .invitation-loader-monogram {
-    position: fixed;
+    position: relative;
     z-index: 2;
-    top: calc(50% - clamp(30px, 4vh, 42px));
-    left: 50%;
     display: grid;
     place-items: center;
-    width: clamp(112px, 24vw, 158px);
-    height: clamp(112px, 24vw, 158px);
-    transform: translate(-50%, -50%) translate3d(var(--invitation-logo-x, 0px), var(--invitation-logo-y, 0px), 0) scale(var(--invitation-logo-scale, 1));
+    width: clamp(116px, 24vw, 158px);
+    height: clamp(116px, 24vw, 158px);
+    transform: translate3d(var(--invitation-logo-x, 0px), var(--invitation-logo-y, 0px), 0) scale(var(--invitation-logo-scale, 1));
     transform-origin: center;
     will-change: transform;
     pointer-events: none;
@@ -350,17 +301,16 @@ body.invitation-loading {
 }
 
 .invitation-loader-content {
-    position: absolute;
+    position: relative;
     z-index: 3;
-    top: calc(50% + clamp(68px, 12vw, 92px));
-    left: 50%;
     display: flex;
-    width: min(84vw, 320px);
+    width: min(86vw, 340px);
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    text-align: center;
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translateY(0);
     will-change: opacity, transform;
 }
 
@@ -376,24 +326,36 @@ body.invitation-loading {
     font-family: 'Playfair Display', serif;
     font-size: clamp(0.9rem, 2.6vw, 1.05rem);
     letter-spacing: 0.14em;
+    text-align: center;
 }
 
 .invitation-loader-names {
     margin: 0;
     color: var(--color-espresso);
     font-family: 'Playfair Display', serif;
-    font-size: clamp(1.2rem, 3.2vw, 1.55rem);
+    font-size: clamp(1.25rem, 3.2vw, 1.55rem);
     letter-spacing: 0.055em;
     line-height: 1.2;
+    text-align: center;
+}
+
+.invitation-loader-action {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 6px;
 }
 
 .invitation-loader-progress {
+    grid-area: 1 / 1;
     width: min(66%, 190px);
     height: 2px;
-    margin-top: 12px;
+    margin: 0;
     overflow: hidden;
-    background: rgba(139, 69, 19, 0.15);
-    transition: opacity 320ms ease, transform 320ms ease, visibility 0s linear 320ms;
+    border-radius: 999px;
+    background: rgba(139, 69, 19, 0.16);
+    transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms;
 }
 
 .invitation-loader-progress span {
@@ -405,20 +367,43 @@ body.invitation-loading {
 }
 
 .invitation-loader-open {
+    grid-area: 1 / 1;
+    appearance: none;
     display: flex;
     max-width: 100%;
+    min-height: 44px;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 3px;
-    margin: 9px 0 0;
-    padding: 0;
+    margin: 0;
+    padding: 6px 16px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
     color: var(--color-text-muted);
     font-family: 'Playfair Display', serif;
-    font-size: clamp(0.9rem, 2.6vw, 1.05rem);
+    font-size: clamp(0.92rem, 2.6vw, 1.05rem);
     font-style: italic;
     letter-spacing: 0.025em;
-    pointer-events: none;
-    animation: invitationPrompt 2s ease-in-out infinite;
+    text-align: center;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: color 200ms ease;
+    animation:
+        invitationOpenReveal 240ms ease 160ms both,
+        invitationPrompt 2s ease-in-out 420ms infinite;
+}
+
+@keyframes invitationOpenReveal {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.invitation-loader-open:hover,
+.invitation-loader-open:focus-visible {
+    color: var(--color-espresso);
+    outline: none;
 }
 
 .invitation-loader-open[hidden] { display: none; }
@@ -450,7 +435,7 @@ body.invitation-loading {
 }
 .invitation-loader.is-finishing .invitation-loader-backdrop {
     opacity: 0;
-    transition: opacity 620ms ease 600ms;
+    transition: opacity 360ms ease 140ms;
 }
 .invitation-loader.is-finishing .invitation-loader-content {
     transition: opacity 280ms ease, transform 420ms ease;
@@ -462,9 +447,7 @@ body.invitation-loading {
     transition: opacity 420ms ease, transform 420ms ease;
 }
 .invitation-loader.is-pointer-swiping .invitation-curtain-fabric,
-.invitation-loader.is-wheel-scrolling .invitation-curtain-fabric,
-.invitation-loader.is-pointer-swiping .invitation-curtain-tie,
-.invitation-loader.is-wheel-scrolling .invitation-curtain-tie {
+.invitation-loader.is-wheel-scrolling .invitation-curtain-fabric {
     animation-play-state: paused;
 }
 .invitation-loader.is-finishing .invitation-loader-halo,
@@ -475,6 +458,7 @@ body.invitation-loading {
 }
 .invitation-loader.is-dismissed .invitation-loader-backdrop { opacity: 0; transition: opacity 180ms ease; }
 .invitation-loader.is-dismissed .invitation-loader-monogram { opacity: 0; transition: opacity 180ms ease; }
+.invitation-loader.is-dismissed .invitation-curtain-canvas { opacity: 0; transition: opacity 320ms ease; }
 .invitation-loader.is-dismissed { pointer-events: none; }
 body.invitation-loading #navbar .nav-monogram img,
 body.invitation-loading #navbar .nav-monogram .site-monogram { opacity: 0; }
@@ -482,8 +466,9 @@ body.invitation-loading #navbar .nav-monogram img,
 body.invitation-loading #navbar .nav-monogram .site-monogram { transition: opacity 120ms ease; }
 
 @media (max-width: 600px) {
+    .invitation-loader-stage { gap: 14px; }
     .invitation-loader-monogram { width: 116px; height: 116px; }
-    .invitation-loader-content { top: calc(50% + 68px); gap: 10px; }
+    .invitation-loader-content { gap: 9px; }
     .invitation-loader-content time { font-size: 0.88rem; }
     .invitation-loader-open { font-size: 0.92rem; }
 }
@@ -499,12 +484,7 @@ body.invitation-loading #navbar .nav-monogram .site-monogram { transition: opaci
         transition-duration: 1ms;
         transition-delay: 0ms;
     }
-    .invitation-loader.is-curtains-opening .invitation-curtain-tie {
-        transition-duration: 1ms;
-        transition-delay: 0ms;
-    }
-    .invitation-curtain-fabric,
-    .invitation-curtain-tie { animation: none; }
+    .invitation-curtain-fabric { animation: none; }
     .invitation-loader-halo { display: none; }
     .loader-ring-sweep-circle { animation: none; stroke-dashoffset: 0; }
     .loader-letters-layer { animation: none; opacity: 1; transform: none; }
