@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wedding of Aaron & Ram</title>
     <link rel="icon" type="image/svg+xml" href="assets/monogram/monogram-themed.svg">
-    <link rel="stylesheet" href="style.css?v=71">
+    <link rel="stylesheet" href="style.css?v=72">
 </head>
 <body class="invitation-loading">
 
@@ -127,23 +127,23 @@
             <a href="#rsvp" class="text-link">RSVP</a>
         </div>
 
-        <!-- Hamburger opens the full navigation menu on desktop and mobile -->
+        <!-- Hamburger opens the floating stationery navigation popover on desktop and mobile -->
         <button class="menu-toggle" id="burgerMenu" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false" onclick="toggleMenu()">
-            <span></span>
             <span></span>
             <span></span>
         </button>
 
-        <!-- Full navigation menu, used when desktop links do not fit and on mobile -->
+        <!-- Floating stationery navigation popover -->
         <div class="nav-links" id="navLinks">
-            <a href="#home" onclick="closeMenu()">Home</a>
-            <a href="#our-story" onclick="closeMenu()">Our Story</a>
-            <a href="#venue" onclick="closeMenu()">Venue</a>
-            <a href="#details" onclick="closeMenu()">Details</a>
-            <a href="#wedding-party" onclick="closeMenu()">Wedding Party</a>
-            <a href="#gallery" onclick="closeMenu()">Gallery</a>
-            <a href="#rsvp" onclick="closeMenu()">RSVP</a>
-            <a href="#faq" onclick="closeMenu()">FAQs</a>
+            <a href="#home" onclick="closeMenu()"><span class="nav-link-num" aria-hidden="true">01</span><span>Home</span></a>
+            <a href="#our-story" onclick="closeMenu()"><span class="nav-link-num" aria-hidden="true">02</span><span>Our Story</span></a>
+            <a href="#venue" onclick="closeMenu()"><span class="nav-link-num" aria-hidden="true">03</span><span>The Venue</span></a>
+            <a href="#details" onclick="closeMenu()"><span class="nav-link-num" aria-hidden="true">04</span><span>The Details</span></a>
+            <a href="#wedding-party" onclick="closeMenu()"><span class="nav-link-num" aria-hidden="true">05</span><span>Wedding Party</span></a>
+            <a href="#gallery" onclick="closeMenu()"><span class="nav-link-num" aria-hidden="true">06</span><span>Gallery</span></a>
+            <a href="#rsvp" onclick="closeMenu()"><span class="nav-link-num" aria-hidden="true">07</span><span>RSVP</span></a>
+            <a href="#faq" onclick="closeMenu()"><span class="nav-link-num" aria-hidden="true">08</span><span>FAQs</span></a>
+            <p class="nav-links-signature" aria-hidden="true">Aaron &amp; Ram · July 28, 2027</p>
         </div>
     </nav>
 
@@ -904,19 +904,43 @@
         }
 
         function toggleMenu() {
-            document.getElementById('navLinks').classList.toggle('nav-active');
-            document.getElementById('burgerMenu').classList.toggle('toggle-active');
-            const isOpen = document.getElementById('navLinks').classList.contains('nav-active');
-            document.getElementById('burgerMenu').setAttribute('aria-expanded', isOpen);
-            document.getElementById('burgerMenu').setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+            const navLinks = document.getElementById('navLinks');
+            const burger = document.getElementById('burgerMenu');
+            const isOpen = navLinks.classList.toggle('nav-active');
+            burger.classList.toggle('toggle-active', isOpen);
+            burger.setAttribute('aria-expanded', String(isOpen));
+            burger.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
         }
 
         function closeMenu() {
-            document.getElementById('navLinks').classList.remove('nav-active');
-            document.getElementById('burgerMenu').classList.remove('toggle-active');
-            document.getElementById('burgerMenu').setAttribute('aria-expanded', 'false');
-            document.getElementById('burgerMenu').setAttribute('aria-label', 'Open navigation menu');
+            const navLinks = document.getElementById('navLinks');
+            const burger = document.getElementById('burgerMenu');
+            if (!navLinks || !burger) return;
+            navLinks.classList.remove('nav-active');
+            burger.classList.remove('toggle-active');
+            burger.setAttribute('aria-expanded', 'false');
+            burger.setAttribute('aria-label', 'Open navigation menu');
         }
+
+        document.addEventListener('click', event => {
+            const navLinks = document.getElementById('navLinks');
+            const burger = document.getElementById('burgerMenu');
+            if (!navLinks || !navLinks.classList.contains('nav-active')) return;
+            if (!(event.target instanceof Node)) return;
+            if (!navLinks.contains(event.target) && !burger.contains(event.target)) {
+                closeMenu();
+            }
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'Escape') return;
+            const navLinks = document.getElementById('navLinks');
+            const burger = document.getElementById('burgerMenu');
+            if (navLinks && navLinks.classList.contains('nav-active')) {
+                closeMenu();
+                burger?.focus({ preventScroll: true });
+            }
+        });
 
         function updateNavigationLayout() {
             const nav = document.getElementById('navbar');
