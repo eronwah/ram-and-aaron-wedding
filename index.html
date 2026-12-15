@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wedding of Aaron & Ram</title>
     <link rel="icon" type="image/svg+xml" href="assets/monogram/monogram-themed.svg">
-    <link rel="stylesheet" href="style.css?v=73">
+    <link rel="stylesheet" href="style.css?v=74">
 </head>
 <body class="invitation-loading">
 
@@ -190,7 +190,7 @@
             
             <article class="venue-card venue-card--split">
                 <div class="venue-media-frame">
-                    <img src="church.jpg" alt="St. Benedict Parish" class="clickable-image venue-image" onclick="openImageModal(this.src)">
+                    <img src="church.jpg" alt="St. Benedict Parish" class="clickable-image venue-image" data-venue-type="01 — Ceremony" data-venue-name="St. Benedict Parish" data-venue-address="Ayala Westgrove Heights, South Blvd, Silang, 4118 Cavite" data-venue-map="https://maps.app.goo.gl/S6TyCWT5BRZ5Q8U66" onclick="openImageModal(this.src, this)">
                 </div>
                 <div class="venue-card-body">
                     <p class="venue-type">01 &mdash; Ceremony</p>
@@ -208,7 +208,7 @@
 
             <article class="venue-card venue-card--split venue-card--reversed">
                 <div class="venue-media-frame">
-                    <img src="venue.jpg" alt="Alta Veranda De Tibig" class="clickable-image venue-image" onclick="openImageModal(this.src)">
+                    <img src="venue.jpg" alt="Alta Veranda De Tibig" class="clickable-image venue-image" data-venue-type="02 — Reception" data-venue-name="Alta Veranda De Tibig" data-venue-address="Silang, Cavite" data-venue-map="https://maps.app.goo.gl/7rUXzCJksbCY1UrXA" onclick="openImageModal(this.src, this)">
                 </div>
                 <div class="venue-card-body">
                     <p class="venue-type">02 &mdash; Reception</p>
@@ -763,10 +763,23 @@
         </div>
     </dialog>
 
-    <!-- IMAGE MODAL -->
-    <div id="image-modal" class="modal-overlay" onclick="closeImageModal()">
-        <span class="close-modal-btn" onclick="closeImageModal()">&times;</span>
-        <img id="modal-image" class="modal-content-img" src="" alt="Zoomed View">
+    <!-- IMAGE / VENUE MODAL -->
+    <div id="image-modal" class="modal-overlay venue-image-modal" role="dialog" aria-modal="true" aria-labelledby="venue-modal-title" onclick="closeImageModal()">
+        <div class="venue-modal-card" onclick="event.stopPropagation()">
+            <button type="button" class="venue-modal-close" aria-label="Close venue preview" onclick="closeImageModal()">&times;</button>
+            <img id="modal-image" class="modal-content-img venue-modal-img" src="" alt="Zoomed View">
+            <div id="venue-modal-overlay" class="venue-modal-overlay" hidden>
+                <div class="venue-modal-copy">
+                    <p id="venue-modal-type" class="venue-modal-type"></p>
+                    <h3 id="venue-modal-title" class="venue-modal-title"></h3>
+                    <p id="venue-modal-address" class="venue-modal-address"></p>
+                </div>
+                <a id="venue-modal-map" class="rsvp-btn venue-modal-map-btn" href="#" target="_blank" rel="noopener noreferrer">
+                    <svg class="venue-pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>View on Google Maps</span>
+                </a>
+            </div>
+        </div>
     </div>
 
     <!-- FLOATING WEDDING MUSIC PLAYER -->
@@ -1069,18 +1082,100 @@
             });
         }
 
-        function openImageModal(imgSrc) {
+        const VENUE_MODAL_DEFAULTS = {
+            'church.jpg': {
+                type: '01 — Ceremony',
+                name: 'St. Benedict Parish',
+                address: 'Ayala Westgrove Heights, South Blvd, Silang, 4118 Cavite',
+                map: 'https://maps.app.goo.gl/S6TyCWT5BRZ5Q8U66'
+            },
+            'venue.jpg': {
+                type: '02 — Reception',
+                name: 'Alta Veranda De Tibig',
+                address: 'Silang, Cavite',
+                map: 'https://maps.app.goo.gl/7rUXzCJksbCY1UrXA'
+            }
+        };
+        let imageModalCloseTimer = 0;
+        let imageModalLastTrigger = null;
+
+        function openImageModal(imgSrc, triggerEl) {
             const modal = document.getElementById('image-modal');
             const modalImg = document.getElementById('modal-image');
+            const overlay = document.getElementById('venue-modal-overlay');
+            const typeEl = document.getElementById('venue-modal-type');
+            const titleEl = document.getElementById('venue-modal-title');
+            const addressEl = document.getElementById('venue-modal-address');
+            const mapEl = document.getElementById('venue-modal-map');
+            if (!modal || !modalImg) return;
+
+            window.clearTimeout(imageModalCloseTimer);
+            imageModalLastTrigger = triggerEl instanceof HTMLElement ? triggerEl : null;
+
+            const cleanFile = String(imgSrc || '').split('?')[0].split('/').pop().toLowerCase();
+            const fallbackMeta = VENUE_MODAL_DEFAULTS[cleanFile] || null;
+            const ds = triggerEl && triggerEl.dataset ? triggerEl.dataset : {};
+            const metaName = ds.venueName || (fallbackMeta && fallbackMeta.name) || '';
+            const metaType = ds.venueType || (fallbackMeta && fallbackMeta.type) || '';
+            const metaAddress = ds.venueAddress || (fallbackMeta && fallbackMeta.address) || '';
+            const metaMap = ds.venueMap || (fallbackMeta && fallbackMeta.map) || '';
+
             modalImg.src = imgSrc;
+            modalImg.alt = metaName || (triggerEl && triggerEl.alt) || 'Zoomed View';
+
+            if (overlay) {
+                if (metaName) {
+                    if (typeEl) {
+                        typeEl.textContent = metaType;
+                        typeEl.hidden = !metaType;
+                    }
+                    if (titleEl) titleEl.textContent = metaName;
+                    if (addressEl) {
+                        addressEl.textContent = metaAddress;
+                        addressEl.hidden = !metaAddress;
+                    }
+                    if (mapEl) {
+                        mapEl.href = metaMap || '#';
+                        mapEl.hidden = !metaMap;
+                    }
+                    overlay.hidden = false;
+                } else {
+                    overlay.hidden = true;
+                }
+            }
+
             lockPageScroll();
             modal.style.display = 'flex';
+            window.requestAnimationFrame(() => {
+                modal.classList.add('is-visible');
+            });
         }
 
         function closeImageModal() {
-            document.getElementById('image-modal').style.display = 'none';
-            unlockPageScrollIfNoPopup();
+            const modal = document.getElementById('image-modal');
+            if (!modal || getComputedStyle(modal).display === 'none') return;
+            window.clearTimeout(imageModalCloseTimer);
+            modal.classList.remove('is-visible');
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const finishClose = () => {
+                modal.style.display = 'none';
+                if (imageModalLastTrigger && typeof imageModalLastTrigger.focus === 'function') {
+                    imageModalLastTrigger.focus({ preventScroll: true });
+                }
+                imageModalLastTrigger = null;
+                unlockPageScrollIfNoPopup();
+            };
+            if (reduced) finishClose();
+            else imageModalCloseTimer = window.setTimeout(finishClose, 185);
         }
+
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'Escape') return;
+            const modal = document.getElementById('image-modal');
+            if (modal && getComputedStyle(modal).display !== 'none') {
+                closeImageModal();
+            }
+        });
 
         function openContactModal() {
             document.getElementById('already-responded-section').style.display = 'none';
@@ -3134,22 +3229,55 @@
                 return;
             }
 
-            places.forEach((place, index) => {
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'accommodation-place-button';
-                button.dataset.placeIndex = String(index);
-                button.setAttribute('aria-haspopup', 'dialog');
+            const fields = [
+                ['Contact Number', 'contact_number'],
+                ['ETA to Church', 'eta_to_church'],
+                ['ETA to Venue', 'eta_to_venue']
+            ];
 
-                const name = document.createElement('span');
-                name.textContent = String(place.place_name || '').trim() || 'Accommodation';
-                const chevron = document.createElement('span');
-                chevron.className = 'place-chevron';
-                chevron.setAttribute('aria-hidden', 'true');
-                chevron.textContent = '+';
+            places.forEach(place => {
+                const item = document.createElement('details');
+                item.className = 'accommodation-item';
 
-                button.append(name, chevron);
-                list.appendChild(button);
+                const summary = document.createElement('summary');
+                summary.textContent = String(place.place_name || '').trim() || 'Accommodation';
+
+                const body = document.createElement('div');
+                body.className = 'accommodation-accordion-body';
+
+                const details = document.createElement('dl');
+                details.className = 'accommodation-accordion-details';
+                fields.forEach(([label, key]) => {
+                    const term = document.createElement('dt');
+                    term.textContent = label;
+                    const value = document.createElement('dd');
+                    value.textContent = String(place[key] || '').trim() || '—';
+                    details.append(term, value);
+                });
+                body.appendChild(details);
+
+                const mapUrl = getGoogleMapsUrl(place.google_maps_link);
+                if (mapUrl) {
+                    const mapBtn = document.createElement('a');
+                    mapBtn.className = 'rsvp-btn rsvp-btn-secondary accommodation-map-button';
+                    mapBtn.href = mapUrl;
+                    mapBtn.target = '_blank';
+                    mapBtn.rel = 'noopener noreferrer';
+                    mapBtn.textContent = 'Open Map';
+                    const placeName = String(place.place_name || 'accommodation').trim();
+                    mapBtn.setAttribute('aria-label', `Open Google Maps for ${placeName}`);
+                    body.appendChild(mapBtn);
+                }
+
+                item.addEventListener('toggle', () => {
+                    if (!item.open) return;
+                    list.querySelectorAll('.accommodation-item[open]').forEach(otherItem => {
+                        if (otherItem !== item && otherItem.open) otherItem.open = false;
+                    });
+                });
+
+                item.append(summary, body);
+                list.appendChild(item);
             });
         }
 

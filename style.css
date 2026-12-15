@@ -1744,14 +1744,11 @@ h2::after { content: ''; display: block; width: 48px; height: 1.5px; background-
     opacity: 1;
     transform: scale(1) translateY(0);
 }
-.dress-code-dialog::backdrop {
-    background: rgba(44, 30, 23, 0);
-    backdrop-filter: blur(0px);
-    transition: background-color 220ms var(--ease-out), backdrop-filter 220ms var(--ease-out);
-}
+.dress-code-dialog::backdrop,
 .dress-code-dialog.is-visible::backdrop {
-    background: rgba(44, 30, 23, 0.66);
-    backdrop-filter: blur(5px);
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
 }
 .dress-code-dialog-header {
     width: 100%;
@@ -3592,14 +3589,16 @@ body { font-size: 16px; line-height: 1.65; }
     max-height: 48vh;
     place-items: center;
     overflow: hidden;
-    border: 1px solid #dedfdd;
-    background: #eef1f3;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-bg-subtle);
 }
 
 .secondary-sponsor-photo-frame img {
     display: block;
     width: 100%;
     height: 100%;
+    border-radius: 14px;
     object-fit: cover;
 }
 
@@ -5100,6 +5099,399 @@ body.invitation-opened #home .hero-buttons { animation-delay: 480ms; }
 
     .gallery-modal-placeholder {
         padding: 24px 48px;
+    }
+}
+
+/* ==========================================================================
+   UNIFIED ACCORDIONS (Accommodations & Dress Code matched to FAQ)
+   + VENUE POP-UP OVERLAY WITH LOW-HEIGHT DARK GRADIENT & GOOGLE MAPS CTA
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    #details .accommodation-table-wrap {
+        display: none !important;
+    }
+
+    #details #accommodation-mobile-list,
+    #details .dress-code-mobile {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        width: min(100%, 820px);
+        margin: 0 auto;
+        align-content: start;
+        text-align: left;
+    }
+
+    #details .accommodation-item,
+    #details .dress-code-group {
+        box-sizing: border-box;
+        width: 100%;
+        margin: 0;
+        padding: 0 clamp(16px, 3vw, 26px);
+        overflow: hidden;
+        border: 1px solid #e1e6e8;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 5px 18px rgba(26, 37, 47, 0.035);
+        transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    #details .accommodation-item[open],
+    #details .dress-code-group[open] {
+        border-color: var(--color-accent-tan);
+        box-shadow: 0 9px 24px rgba(139, 69, 19, 0.08);
+    }
+
+    #details .accommodation-item > summary,
+    #details .dress-code-group > summary {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 60px;
+        padding: 17px 36px 17px 0;
+        color: var(--color-espresso);
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+        font-weight: 500;
+        letter-spacing: normal;
+        line-height: 1.45;
+        text-align: left;
+        text-transform: none;
+        list-style: none;
+        cursor: pointer;
+        outline: none;
+        transition: color 200ms ease;
+    }
+
+    #details .accommodation-item > summary::-webkit-details-marker,
+    #details .dress-code-group > summary::-webkit-details-marker {
+        display: none;
+    }
+
+    #details .accommodation-item > summary::after,
+    #details .dress-code-group > summary::after {
+        content: '+';
+        position: absolute;
+        top: 50%;
+        right: 0;
+        color: var(--color-primary);
+        font-family: 'Playfair Display', serif;
+        font-size: 1.35rem;
+        font-weight: 500;
+        line-height: 1;
+        transform: translateY(-50%);
+        transition: transform 200ms var(--ease-out);
+    }
+
+    #details .accommodation-item[open] > summary,
+    #details .dress-code-group[open] > summary {
+        color: var(--color-espresso);
+    }
+
+    #details .accommodation-item[open] > summary::after,
+    #details .dress-code-group[open] > summary::after {
+        content: '−';
+        transform: translateY(-50%) rotate(180deg);
+    }
+
+    #details .accommodation-accordion-body {
+        padding: 4px 0 20px;
+        border-top: 1px solid var(--color-border-subtle);
+        animation: faqAnswerReveal 220ms var(--ease-out) both;
+    }
+
+    #details .accommodation-accordion-details {
+        display: grid;
+        grid-template-columns: 1fr;
+        margin: 0 0 16px;
+        text-align: left;
+    }
+
+    #details .accommodation-accordion-details dt {
+        margin-top: 11px;
+        color: var(--color-text-muted);
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    #details .accommodation-accordion-details dd {
+        margin: 2px 0 0;
+        padding-bottom: 9px;
+        border-bottom: 1px solid var(--color-border-subtle);
+        color: var(--color-text-main);
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    #details .accommodation-accordion-body .accommodation-map-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #details .dress-code-role-step {
+        padding: 12px 0 18px;
+    }
+
+    #details .dress-code-group[open] .dress-code-role-step {
+        animation: faqAnswerReveal 220ms var(--ease-out) both;
+    }
+}
+
+@media (max-width: 600px) {
+    #details #accommodation-mobile-list,
+    #details .dress-code-mobile {
+        gap: 9px;
+    }
+
+    #details .accommodation-item,
+    #details .dress-code-group {
+        padding-inline: 16px;
+    }
+
+    #details .accommodation-item > summary,
+    #details .dress-code-group > summary {
+        min-height: 56px;
+        padding: 15px 36px 15px 0 !important;
+        font-size: 0.96rem !important;
+    }
+
+    #details .accommodation-accordion-body {
+        padding-bottom: 17px;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #details .accommodation-item:hover,
+    #details .dress-code-group:hover {
+        border-color: var(--color-border-accent);
+        box-shadow: var(--shadow-medium);
+    }
+    #details .accommodation-item > summary:hover,
+    #details .dress-code-group > summary:hover {
+        color: var(--color-primary);
+    }
+}
+
+/* Venue Pop-Up Modal with Bottom-Overlaid Details & Low-Height Dark Gradient */
+#image-modal.venue-image-modal {
+    padding: 18px;
+    background: rgba(44, 30, 23, 0);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    transition: background-color 200ms var(--ease-out), backdrop-filter 200ms var(--ease-out);
+}
+
+#image-modal.venue-image-modal.is-visible {
+    background: rgba(44, 30, 23, 0.74);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.venue-modal-card {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: min(92vw, 860px);
+    max-height: 86vh;
+    max-height: 86dvh;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #1c130e;
+    box-shadow: 0 24px 64px rgba(24, 15, 11, 0.44);
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+    transition: opacity 200ms var(--ease-out), transform 240ms var(--ease-out);
+}
+
+#image-modal.venue-image-modal.is-visible .venue-modal-card {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.venue-modal-img {
+    display: block;
+    width: auto;
+    max-width: min(92vw, 860px);
+    max-height: 86vh;
+    max-height: 86dvh;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    animation: none;
+    object-fit: cover;
+}
+
+.venue-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    border-radius: 50%;
+    background: rgba(28, 19, 14, 0.52);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 150ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
+}
+
+.venue-modal-close:active {
+    transform: scale(0.94);
+}
+
+.venue-modal-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: clamp(26px, 4.5vw, 38px) clamp(18px, 3vw, 26px) clamp(16px, 2.4vw, 22px);
+    background: linear-gradient(
+        to top,
+        rgba(22, 14, 10, 0.86) 0%,
+        rgba(22, 14, 10, 0.48) 58%,
+        rgba(22, 14, 10, 0) 100%
+    );
+    text-align: left;
+}
+
+.venue-modal-overlay[hidden] {
+    display: none !important;
+}
+
+.venue-modal-copy {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.venue-modal-type {
+    margin: 0 0 3px;
+    color: var(--color-accent-light);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.venue-modal-title {
+    margin: 0 0 4px;
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.18rem, 2.3vw, 1.52rem);
+    font-weight: 400;
+    line-height: 1.22;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
+}
+
+.venue-modal-address {
+    margin: 0;
+    color: rgba(253, 251, 247, 0.88);
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(0.76rem, 1.15vw, 0.86rem);
+    line-height: 1.45;
+}
+
+.venue-modal-map-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.venue-modal-map-btn:active {
+    transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .venue-modal-close:hover {
+        background: rgba(44, 30, 23, 0.78);
+        border-color: rgba(255, 255, 255, 0.68);
+    }
+}
+
+@media (max-width: 600px) {
+    #image-modal.venue-image-modal {
+        padding: 14px;
+    }
+
+    .venue-modal-card {
+        width: min(92vw, 420px);
+        max-height: 84dvh;
+        border-radius: 18px;
+    }
+
+    .venue-modal-img {
+        width: 100%;
+        min-height: 310px;
+        max-height: 84dvh;
+        object-fit: cover;
+    }
+
+    .venue-modal-overlay {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 28px 16px 16px;
+    }
+
+    .venue-modal-map-btn {
+        width: 100%;
+        min-height: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #details .accommodation-item,
+    #details .dress-code-group,
+    #details .accommodation-item > summary::after,
+    #details .dress-code-group > summary::after,
+    #image-modal.venue-image-modal,
+    .venue-modal-close,
+    .venue-modal-map-btn {
+        transition: none;
+    }
+    #details .accommodation-accordion-body,
+    #details .dress-code-group[open] .dress-code-role-step {
+        animation: none;
+    }
+    .venue-modal-card {
+        transform: none;
+        transition: opacity 150ms ease;
+    }
+    #image-modal.venue-image-modal.is-visible .venue-modal-card {
+        transform: none;
     }
 }
 
