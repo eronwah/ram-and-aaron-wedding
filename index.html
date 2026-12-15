@@ -1534,8 +1534,12 @@
                     0.15 * Math.cos(u * Math.PI * 2.1 - 0.45);
                 // Deeper folds as pleats compress together
                 const amp = (1 + compression * 0.68) * (1 + 0.14 * Math.exp(-v * 6.0));
-                // Subtle air-draft breathing along lower drape while closed
-                const idleBreath = (1 - compression) * Math.sin(idlePhase * 0.85 + u * 3.6 + v * 1.3) * (0.04 + 0.08 * v);
+                // Soft Ceremony Breeze: slow multi-harmonic traveling wave across & down the silk while idle
+                const idleFactor = 1 - smoothstep(0, 0.28, compression);
+                const breezeWave =
+                    Math.sin(idlePhase * 1.05 - u * 4.8 - v * 2.2) * 0.26 +
+                    Math.sin(idlePhase * 0.68 + u * 2.9 - v * 1.4) * 0.15;
+                const idleBreath = idleFactor * breezeWave * Math.pow(v, 0.85);
                 // Travelling secondary cloth ripple during pull
                 const ripple = motionEnergy * Math.sin(u * Math.PI * 5.6 - wavePhase) * (0.28 + 0.72 * v) * 0.44;
                 return Math.sin(basePhase + organicMod) * amp + idleBreath + ripple;
@@ -1551,6 +1555,9 @@
 
                 // Final gathered curtain width resting neatly at outer wings
                 const gatheredRatio = width <= 600 ? 0.075 : 0.065;
+                const idleFactor = 1 - smoothstep(0, 0.28, pullMain);
+                const maxIdleSway = width <= 600 ? 6.5 : 11.5;
+                const seamSwayAmp = width <= 600 ? 2.4 : 3.8;
 
                 for (let r = 0; r <= rows; r += 1) {
                     const v = r / rows;
@@ -1563,8 +1570,9 @@
 
                     // Effective span from outer anchor (u=0) to inner curved hem (u=1)
                     const span = halfW * (1 - rowPull * (1 - gatheredRatio));
-                    // Subtle vertical hem lift as curtain gathers
                     const baseY = v * height;
+                    // Synchronized shared seam breeze so both closed panels sway in unison with zero gap
+                    const sharedSeamSway = idleFactor * Math.sin(idlePhase * 0.92 - v * 2.15) * Math.pow(v, 1.35) * seamSwayAmp;
 
                     for (let c = 0; c <= cols; c += 1) {
                         const u = c / cols;
@@ -1575,8 +1583,17 @@
                         const z = evaluateFoldZ(u, v, sideSign, rowPull, wavePhase, motionEnergy, idlePhase);
                         // Gentle secondary lateral sway in fabric folds during motion
                         const foldSway = motionEnergy * Math.sin(v * Math.PI * 1.4 - wavePhase * 0.65) * u * (halfW * 0.018);
-                        const distFromOuter = compressedU * span + foldSway;
-                        const x = isLeft ? distFromOuter : width - distFromOuter;
+                        // Soft Ceremony Breeze horizontal fold sway (pinned at top track v=0 and outer wall u=0)
+                        const idleSwayX =
+                            idleFactor *
+                            (Math.sin(idlePhase * 1.08 - u * 4.4 - v * 2.1) * 0.72 +
+                             Math.sin(idlePhase * 0.64 + u * 2.6 - v * 1.5) * 0.28) *
+                            Math.sin(u * Math.PI) *
+                            Math.pow(v, 1.15) *
+                            maxIdleSway;
+                        const distFromOuter = compressedU * span + foldSway + idleSwayX;
+                        const seamBlend = Math.pow(u, 2.2) * sharedSeamSway;
+                        const x = (isLeft ? distFromOuter : width - distFromOuter) + seamBlend;
 
                         // Subtle realistic scalloped bottom hem depth following each 3D fold
                         const hemLift = Math.pow(v, 3) * (z * 3.2 - rowPull * 10 * u);
@@ -1701,6 +1718,19 @@
                 if (weavePattern) {
                     ctx.globalAlpha = 0.52;
                     ctx.fillStyle = weavePattern;
+                    ctx.fillRect(0, 0, width, height);
+                }
+
+                // Soft traveling silk highlight gliding across the waving drape while idle
+                const idleSheenFactor = 1 - smoothstep(0, 0.28, pullMain);
+                if (idleSheenFactor > 0.02) {
+                    ctx.globalAlpha = 1;
+                    const sheenCenter = 0.5 + 0.34 * Math.sin(idlePhase * 0.72 + (isLeft ? 0 : 0.45));
+                    const breezeSheen = ctx.createLinearGradient(0, 0, width * 0.32, height);
+                    breezeSheen.addColorStop(Math.max(0, sheenCenter - 0.28), 'rgba(255, 253, 249, 0)');
+                    breezeSheen.addColorStop(clamp01(sheenCenter), `rgba(255, 253, 249, ${0.14 * idleSheenFactor})`);
+                    breezeSheen.addColorStop(Math.min(1, sheenCenter + 0.28), 'rgba(255, 253, 249, 0)');
+                    ctx.fillStyle = breezeSheen;
                     ctx.fillRect(0, 0, width, height);
                 }
                 ctx.restore();
