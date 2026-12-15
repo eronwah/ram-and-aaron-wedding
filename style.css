@@ -53,6 +53,17 @@
     --section-background: var(--color-bg-alt);
 }
 
+html,
+body,
+button,
+a,
+summary,
+input,
+select,
+label {
+    touch-action: manipulation;
+}
+
 .monogram-sprite {
     position: absolute;
     width: 0;
@@ -1641,14 +1652,253 @@ h2::after { content: ''; display: block; width: 48px; height: 1.5px; background-
 .accommodation-dialog-details dt { margin-top: 12px; color: var(--color-text-muted); font-size: 0.72em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .accommodation-dialog-details dd { margin: 2px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--color-border-subtle); color: var(--color-text-main); font-size: 0.92em; overflow-wrap: normal; }
 .dress-code-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; }
-.dress-code-card { min-width: 0; padding: 14px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-card); box-shadow: var(--shadow-soft); }
-.dress-code-card h4 { margin: 0 0 10px; color: var(--color-espresso); font-size: 0.78em; font-weight: 600; letter-spacing: 0.06em; line-height: 1.35; text-transform: uppercase; }
-.dress-code-art-frame { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 190px; overflow: hidden; background: #f3f4f3; }
-.dress-code-sample { display: block; max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; }
-.dress-code-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 10px; color: #8b9294; font-size: 0.7em; line-height: 1.4; text-align: center; }
-.dress-code-palette-frame { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; margin-top: 10px; }
-.dress-code-palette { display: block; max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; }
-.dress-code-palette-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #8b9294; font-size: 0.65em; text-align: center; }
+.dress-code-card {
+    appearance: none;
+    min-width: 0;
+    padding: 10px 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background: var(--color-bg-card);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 200ms var(--ease-out), box-shadow 200ms ease, border-color 200ms ease;
+}
+.dress-code-card:active { transform: scale(0.97); }
+.dress-code-card h4 { margin: 0; color: var(--color-espresso); font-size: 0.78em; font-weight: 600; letter-spacing: 0.06em; line-height: 1.35; text-transform: uppercase; }
+.dress-code-art-frame {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 13px;
+    background: linear-gradient(150deg, #FBF8F3 0%, #EFE6DA 100%);
+}
+.dress-code-sample { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 300ms var(--ease-out); }
+.dress-code-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; color: var(--color-text-muted); font-size: 0.72em; font-style: italic; line-height: 1.4; text-align: center; }
+.dress-code-card-cue {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(44, 30, 23, 0.86);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+    pointer-events: none;
+    transition: opacity 180ms var(--ease-out), transform 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .dress-code-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--color-accent-tan);
+        box-shadow: var(--shadow-hover);
+    }
+    .dress-code-card:hover .dress-code-sample { transform: scale(1.03); }
+    .dress-code-card:hover .dress-code-card-cue { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Dress Code Sample Pop-Up Modal (Option 1 — Stationery Scale-Lift) */
+.dress-code-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(92vw, 480px);
+    max-width: calc(100vw - 24px);
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: clamp(16px, 3vw, 24px) clamp(18px, 4vw, 28px) clamp(18px, 3vw, 24px);
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    background: var(--color-bg-card);
+    color: var(--color-text-main);
+    box-shadow: 0 24px 64px rgba(44, 30, 23, 0.28);
+    overflow-y: auto;
+    overflow-x: hidden;
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+    transition: opacity 200ms var(--ease-out), transform 240ms var(--ease-out);
+}
+.dress-code-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+.dress-code-dialog.is-visible {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+.dress-code-dialog::backdrop {
+    background: rgba(44, 30, 23, 0);
+    backdrop-filter: blur(0px);
+    transition: background-color 220ms var(--ease-out), backdrop-filter 220ms var(--ease-out);
+}
+.dress-code-dialog.is-visible::backdrop {
+    background: rgba(44, 30, 23, 0.66);
+    backdrop-filter: blur(5px);
+}
+.dress-code-dialog-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.dress-code-dialog-counter {
+    padding: 5px 12px;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 999px;
+    background: var(--color-bg-alt);
+    color: var(--color-text-muted);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1;
+}
+.dress-code-dialog-close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-bg-base);
+    color: var(--color-espresso);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 150ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
+}
+.dress-code-dialog-close:active { transform: scale(0.94); }
+.dress-code-dialog-stage {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.dress-code-dialog-media {
+    width: 100%;
+    min-height: 260px;
+    max-height: 58dvh;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(150deg, #FBF8F3 0%, #EFE6DA 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.dress-code-dialog-image {
+    display: block;
+    width: 100%;
+    max-height: 58dvh;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+    transition: opacity 180ms var(--ease-out);
+}
+.dress-code-dialog-image.is-switching { opacity: 0.25; }
+.dress-code-dialog-image[hidden],
+.dress-code-dialog-placeholder[hidden] { display: none; }
+.dress-code-dialog-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    aspect-ratio: 4 / 4.6;
+    max-height: 52dvh;
+    padding: 24px 48px;
+    text-align: center;
+}
+.dress-code-placeholder-monogram { width: 78px; height: 78px; opacity: 0.72; }
+.dress-code-placeholder-title {
+    color: var(--color-text-muted);
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+}
+.dress-code-dialog-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: rgba(253, 251, 247, 0.94);
+    color: var(--color-espresso);
+    box-shadow: 0 6px 18px rgba(44, 30, 23, 0.16);
+    cursor: pointer;
+    transition: transform 150ms var(--ease-out), background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.dress-code-dialog-nav:active { transform: translateY(-50%) scale(0.94); }
+.dress-code-dialog-nav svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.dress-code-dialog-prev { left: 10px; }
+.dress-code-dialog-next { right: 10px; }
+.dress-code-dialog-meta { text-align: center; }
+.dress-code-dialog-group {
+    margin: 0 0 3px;
+    color: var(--color-primary);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.dress-code-dialog-title {
+    margin: 0;
+    color: var(--color-espresso);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.18rem, 3vw, 1.4rem);
+    font-weight: 400;
+}
+@media (hover: hover) and (pointer: fine) {
+    .dress-code-dialog-close:hover { background: var(--color-bg-alt); border-color: var(--color-accent-tan); }
+    .dress-code-dialog-nav:hover { background: var(--btn-gradient); border-color: rgba(255, 255, 255, 0.78); color: #fff; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .dress-code-card,
+    .dress-code-sample,
+    .dress-code-card-cue,
+    .dress-code-dialog-image,
+    .dress-code-dialog-nav,
+    .dress-code-dialog-close { transition: none; }
+    .dress-code-dialog { transform: none; transition: opacity 150ms ease; }
+    .dress-code-dialog.is-visible { transform: none; }
+}
 .timeline {
     position: relative;
     max-width: 620px;
@@ -4052,54 +4302,75 @@ body.invitation-opened #home .hero-buttons { animation-delay: 480ms; }
         text-align: center;
     }
 
-    .dress-code-role-list { justify-content: center; padding: 4px 14px 14px; }
+    .dress-code-role-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        border-top: 1px solid var(--color-border-subtle);
+        padding: 12px 14px 16px;
+    }
 
-    /* Four Honor Attendant choices stay in a compact two-by-two layout. */
+    .dress-code-role-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        padding: 4px 0 14px;
+        border-top: 0;
+    }
+
+    /* Four Honor Attendant choices stay in a balanced centered two-by-two grid. */
     .dress-code-group[data-group-index="0"] .dress-code-role-list {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-items: center;
         gap: 8px;
     }
 
     .dress-code-group[data-group-index="0"] .dress-code-role-button {
         width: 100%;
         min-width: 0;
-        padding-inline: 7px;
+        padding-inline: 8px;
         text-align: center;
     }
 
     .dress-code-role-button {
         min-height: 40px;
-        padding: 8px 12px;
+        padding: 8px 14px;
         font-size: 0.76rem;
+        text-align: center;
+        transition: transform 150ms var(--ease-out), color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .dress-code-role-button:active {
+        transform: scale(0.96);
     }
 
     .dress-code-continue {
-        display: block;
-        min-width: 190px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 176px;
         min-height: 44px;
-        margin: 0 auto 16px;
-        padding: 10px 18px;
+        margin: 2px auto 0;
+        padding: 10px 22px;
         border: 1px solid transparent;
         border-radius: 999px;
         background: linear-gradient(135deg, #8B4513 0%, #D2B48C 100%);
         color: #fff;
         font: 600 0.74rem/1.3 'Montserrat', sans-serif;
-        letter-spacing: 0.07em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
         cursor: pointer;
         box-shadow: 0 6px 16px rgba(139, 69, 19, 0.24);
-        transition: opacity 180ms ease, transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+        transition: opacity 180ms ease, transform 150ms var(--ease-out), box-shadow 180ms ease;
     }
 
-    .dress-code-continue:not(:disabled):hover {
-        background: linear-gradient(135deg, #A0522D 0%, #DEBE96 100%);
-        box-shadow: 0 8px 20px rgba(139, 69, 19, 0.32);
-        transform: translateY(-1px);
-    }
-
-    .dress-code-continue:disabled { opacity: 0.42; cursor: not-allowed; }
-    .dress-code-continue:not(:disabled):active { transform: scale(0.98); }
+    .dress-code-continue:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
+    .dress-code-continue:not(:disabled):active { transform: scale(0.96); }
 
     .dress-code-sample-step { padding: 12px 14px 15px; }
 

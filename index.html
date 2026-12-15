@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wedding of Aaron & Ram</title>
     <link rel="icon" type="image/svg+xml" href="assets/monogram/monogram-themed.svg">
-    <link rel="stylesheet" href="style.css?v=72">
+    <link rel="stylesheet" href="style.css?v=73">
 </head>
 <body class="invitation-loading">
 
@@ -351,6 +351,32 @@
                 <p class="dress-code-guidance">Please see which role fits you.</p>
                 <div id="dress-code-grid" class="dress-code-grid" aria-label="Dress code samples"></div>
                 <div id="dress-code-mobile" class="dress-code-mobile" aria-label="Dress code categories"></div>
+
+                <dialog id="dress-code-dialog" class="dress-code-dialog" aria-labelledby="dress-code-dialog-title" aria-modal="true">
+                    <div class="dress-code-dialog-header">
+                        <span id="dress-code-dialog-counter" class="dress-code-dialog-counter" aria-live="polite">01 / 09</span>
+                        <button type="button" class="dress-code-dialog-close" aria-label="Close dress code sample">&times;</button>
+                    </div>
+                    <div class="dress-code-dialog-stage">
+                        <button type="button" id="dress-code-dialog-prev" class="dress-code-dialog-nav dress-code-dialog-prev" aria-label="Previous role sample">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <div id="dress-code-dialog-media" class="dress-code-dialog-media">
+                            <img id="dress-code-dialog-image" class="dress-code-dialog-image" alt="" hidden>
+                            <div id="dress-code-dialog-placeholder" class="dress-code-dialog-placeholder" hidden>
+                                <svg class="site-monogram dress-code-placeholder-monogram" viewBox="0 0 2500 2500" aria-hidden="true"><use href="#wedding-monogram"/></svg>
+                                <span class="dress-code-placeholder-title">Sample image coming soon</span>
+                            </div>
+                        </div>
+                        <button type="button" id="dress-code-dialog-next" class="dress-code-dialog-nav dress-code-dialog-next" aria-label="Next role sample">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>
+                        </button>
+                    </div>
+                    <div class="dress-code-dialog-meta">
+                        <p id="dress-code-dialog-group" class="dress-code-dialog-group"></p>
+                        <h4 id="dress-code-dialog-title" class="dress-code-dialog-title"></h4>
+                    </div>
+                </dialog>
             </section>
         </div>
     </section>
@@ -3303,6 +3329,17 @@
         function setupDressCodeCards() {
             const grid = document.getElementById('dress-code-grid');
             const mobileList = document.getElementById('dress-code-mobile');
+            const dialog = document.getElementById('dress-code-dialog');
+            const dialogImage = document.getElementById('dress-code-dialog-image');
+            const dialogPlaceholder = document.getElementById('dress-code-dialog-placeholder');
+            const dialogTitle = document.getElementById('dress-code-dialog-title');
+            const dialogGroup = document.getElementById('dress-code-dialog-group');
+            const dialogCounter = document.getElementById('dress-code-dialog-counter');
+            const dialogClose = dialog?.querySelector('.dress-code-dialog-close');
+            const dialogPrev = document.getElementById('dress-code-dialog-prev');
+            const dialogNext = document.getElementById('dress-code-dialog-next');
+            const dialogMedia = document.getElementById('dress-code-dialog-media');
+
             const categories = [
                 { label: 'Best Man', filePrefix: 'best-man', group: 'Honor Attendants' },
                 { label: 'Maid of Honor', filePrefix: 'maid-of-honor', group: 'Honor Attendants' },
@@ -3315,54 +3352,173 @@
                 { label: 'Guests', filePrefix: 'guests', group: 'Guests' }
             ];
 
-            const createDressCodeCard = ({ label, filePrefix }, deferImageLoad = false) => {
-                const card = document.createElement('article');
-                card.className = 'dress-code-card';
+            let currentRoleIndex = 0;
+            let lastTrigger = null;
+            let closeTimer = 0;
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-                const heading = document.createElement('h4');
-                heading.textContent = label;
+            const renderDialogRole = (index, animate = true) => {
+                if (!dialog) return;
+                const total = categories.length;
+                const safeIndex = ((index % total) + total) % total;
+                currentRoleIndex = safeIndex;
+                const category = categories[safeIndex];
+
+                dialogCounter.textContent = `${String(safeIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+                dialogGroup.textContent = category.group;
+                dialogTitle.textContent = category.label;
+
+                const sampleUrl = `assets/dresscode/${category.filePrefix}-sample.jpg?v=1`;
+                if (animate && !reducedMotion.matches) {
+                    dialogImage.classList.add('is-switching');
+                }
+                dialogImage.hidden = true;
+                dialogPlaceholder.hidden = false;
+
+                dialogImage.onload = () => {
+                    if (currentRoleIndex !== safeIndex) return;
+                    dialogPlaceholder.hidden = true;
+                    dialogImage.hidden = false;
+                    window.requestAnimationFrame(() => dialogImage.classList.remove('is-switching'));
+                };
+                dialogImage.onerror = () => {
+                    if (currentRoleIndex !== safeIndex) return;
+                    dialogImage.hidden = true;
+                    dialogImage.classList.remove('is-switching');
+                    dialogPlaceholder.hidden = false;
+                };
+                dialogImage.alt = `${category.label} dress code sample`;
+                dialogImage.src = sampleUrl;
+                if (dialogImage.complete && dialogImage.naturalWidth > 0) {
+                    dialogImage.onload();
+                }
+            };
+
+            const openDressCodeDialog = (index, trigger) => {
+                if (!dialog) return;
+                window.clearTimeout(closeTimer);
+                lastTrigger = trigger || null;
+                renderDialogRole(index, false);
+                lockPageScroll();
+                if (typeof dialog.showModal === 'function') {
+                    if (!dialog.open) dialog.showModal();
+                } else {
+                    dialog.setAttribute('open', '');
+                }
+                window.requestAnimationFrame(() => {
+                    dialog.classList.add('is-visible');
+                });
+            };
+
+            const closeDressCodeDialog = () => {
+                if (!dialog || !dialog.open) return;
+                window.clearTimeout(closeTimer);
+                dialog.classList.remove('is-visible');
+                const finishClose = () => {
+                    if (typeof dialog.close === 'function') {
+                        if (dialog.open) dialog.close();
+                    } else {
+                        dialog.removeAttribute('open');
+                        unlockPageScrollIfNoPopup();
+                    }
+                };
+                if (reducedMotion.matches) {
+                    finishClose();
+                } else {
+                    closeTimer = window.setTimeout(finishClose, 185);
+                }
+            };
+
+            if (dialog) {
+                dialogClose?.addEventListener('click', closeDressCodeDialog);
+                dialogPrev?.addEventListener('click', () => renderDialogRole(currentRoleIndex - 1, true));
+                dialogNext?.addEventListener('click', () => renderDialogRole(currentRoleIndex + 1, true));
+                dialog.addEventListener('click', event => {
+                    if (event.target === dialog) closeDressCodeDialog();
+                });
+                dialog.addEventListener('cancel', event => {
+                    event.preventDefault();
+                    closeDressCodeDialog();
+                });
+                dialog.addEventListener('keydown', event => {
+                    if (event.key === 'ArrowLeft') {
+                        event.preventDefault();
+                        renderDialogRole(currentRoleIndex - 1, true);
+                    } else if (event.key === 'ArrowRight') {
+                        event.preventDefault();
+                        renderDialogRole(currentRoleIndex + 1, true);
+                    }
+                });
+                dialog.addEventListener('close', () => {
+                    dialog.classList.remove('is-visible');
+                    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+                        lastTrigger.focus({ preventScroll: true });
+                    }
+                    lastTrigger = null;
+                    unlockPageScrollIfNoPopup();
+                });
+
+                // Touch swipe left / right on the sample image inside the modal
+                let swipeX = null;
+                let swipeY = null;
+                dialogMedia?.addEventListener('touchstart', event => {
+                    if (event.touches.length !== 1) return;
+                    swipeX = event.touches[0].clientX;
+                    swipeY = event.touches[0].clientY;
+                }, { passive: true });
+                dialogMedia?.addEventListener('touchend', event => {
+                    if (swipeX === null || !event.changedTouches.length) return;
+                    const dx = event.changedTouches[0].clientX - swipeX;
+                    const dy = event.changedTouches[0].clientY - swipeY;
+                    swipeX = null;
+                    swipeY = null;
+                    if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+                        renderDialogRole(currentRoleIndex + (dx < 0 ? 1 : -1), true);
+                    }
+                }, { passive: true });
+            }
+
+            // Desktop 3-column sample-only cards (no color palettes; click opens the modal)
+            categories.forEach((category, categoryIdx) => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'dress-code-card';
+                card.setAttribute('aria-label', `View dress code sample for ${category.label}`);
 
                 const sampleFrame = document.createElement('div');
                 sampleFrame.className = 'dress-code-art-frame';
                 const sample = document.createElement('img');
                 sample.className = 'dress-code-sample';
-                sample.alt = `${label} dress code sample`;
+                sample.alt = `${category.label} dress code sample`;
                 sample.loading = 'lazy';
                 const samplePlaceholder = document.createElement('span');
                 samplePlaceholder.className = 'dress-code-placeholder';
-                samplePlaceholder.textContent = 'Sample image coming soon';
+                samplePlaceholder.textContent = 'Sample coming soon';
                 sample.addEventListener('load', () => samplePlaceholder.remove(), { once: true });
                 sample.addEventListener('error', () => sample.remove(), { once: true });
-                sampleFrame.append(sample, samplePlaceholder);
-                const sampleUrl = `assets/dresscode/${filePrefix}-sample.jpg?v=1`;
-                if (deferImageLoad) sample.dataset.src = sampleUrl;
-                else sample.src = sampleUrl;
+                sample.src = `assets/dresscode/${category.filePrefix}-sample.jpg?v=1`;
 
-                const paletteFrame = document.createElement('div');
-                paletteFrame.className = 'dress-code-palette-frame';
-                const palette = document.createElement('img');
-                palette.className = 'dress-code-palette';
-                palette.alt = `${label} color palette`;
-                palette.loading = 'lazy';
-                const palettePlaceholder = document.createElement('span');
-                palettePlaceholder.className = 'dress-code-palette-placeholder';
-                palettePlaceholder.textContent = 'Color palette coming soon';
-                palette.addEventListener('load', () => palettePlaceholder.remove(), { once: true });
-                palette.addEventListener('error', () => palette.remove(), { once: true });
-                paletteFrame.append(palette, palettePlaceholder);
-                const paletteUrl = `assets/dresscode/${filePrefix}-palette.jpg?v=1`;
-                if (deferImageLoad) palette.dataset.src = paletteUrl;
-                else palette.src = paletteUrl;
+                const cue = document.createElement('span');
+                cue.className = 'dress-code-card-cue';
+                cue.setAttribute('aria-hidden', 'true');
+                cue.textContent = 'View Sample';
 
-                card.append(heading, sampleFrame, paletteFrame);
-                return card;
-            };
+                sampleFrame.append(sample, samplePlaceholder, cue);
 
-            categories.forEach(category => grid.appendChild(createDressCodeCard(category)));
+                const heading = document.createElement('h4');
+                heading.textContent = category.label;
 
+                card.append(sampleFrame, heading);
+                card.addEventListener('click', () => openDressCodeDialog(categoryIdx, card));
+                grid.appendChild(card);
+            });
+
+            // Mobile rounded accordions with centered role selections + "View Sample" modal trigger
             const groupLabels = ['Honor Attendants', 'Sponsors', 'Groomsmen & Bridesmaids', 'Guests'];
             groupLabels.forEach((groupLabel, groupIndex) => {
-                const groupCategories = categories.filter(category => category.group === groupLabel);
+                const groupCategories = categories
+                    .map((category, globalIndex) => ({ ...category, globalIndex }))
+                    .filter(category => category.group === groupLabel);
                 if (!groupCategories.length) return;
 
                 const group = document.createElement('details');
@@ -3372,109 +3528,65 @@
                 const summary = document.createElement('summary');
                 summary.textContent = groupLabel;
 
-                const roleList = document.createElement('div');
-                roleList.className = 'dress-code-role-list';
-                roleList.setAttribute('role', 'group');
-                roleList.setAttribute('aria-label', `${groupLabel} dress code roles`);
-
                 const roleStep = document.createElement('div');
                 roleStep.className = 'dress-code-role-step';
 
-                const roleQuestion = document.createElement('p');
-                roleQuestion.className = 'dress-code-role-question';
-                roleQuestion.textContent = 'Which role best describes you?';
+                const singleRoleGroup = groupCategories.length === 1;
+                let selectedCategory = singleRoleGroup ? groupCategories[0] : null;
 
                 const continueButton = document.createElement('button');
                 continueButton.className = 'dress-code-continue';
                 continueButton.type = 'button';
-                continueButton.textContent = 'View Sample & Palette';
-                continueButton.disabled = true;
-
-                roleStep.append(roleQuestion, roleList, continueButton);
-
-                const sampleStep = document.createElement('div');
-                sampleStep.className = 'dress-code-sample-step';
-                sampleStep.hidden = true;
-
-                const backButton = document.createElement('button');
-                backButton.className = 'dress-code-back';
-                backButton.type = 'button';
-                backButton.textContent = '← Back to roles';
-
-                const display = document.createElement('div');
-                display.className = 'dress-code-mobile-display';
-                display.setAttribute('aria-live', 'polite');
-
-                let selectedCategory = null;
-                let selectedRoleButton = null;
-                const singleRoleGroup = groupCategories.length === 1;
-
-                const showSample = (focusBackButton = true) => {
+                continueButton.textContent = 'View Sample';
+                continueButton.disabled = !singleRoleGroup;
+                continueButton.addEventListener('click', () => {
                     if (!selectedCategory) return;
-                    const card = createDressCodeCard(selectedCategory, true);
-                    card.querySelectorAll('img[data-src]').forEach(image => {
-                        image.src = image.dataset.src;
-                        delete image.dataset.src;
-                    });
-                    display.replaceChildren(card);
-                    roleStep.hidden = true;
-                    sampleStep.hidden = false;
-                    if (focusBackButton && !singleRoleGroup) {
-                        backButton.focus({ preventScroll: true });
-                    }
-                };
-
-                const backToRolePicker = () => {
-                    sampleStep.hidden = true;
-                    roleStep.hidden = false;
-                    selectedRoleButton?.focus({ preventScroll: true });
-                };
-
-                if (singleRoleGroup) {
-                    selectedCategory = groupCategories[0];
-                    roleStep.hidden = true;
-                    backButton.hidden = true;
-                    group.addEventListener('toggle', () => {
-                        if (group.open) showSample(false);
-                        else sampleStep.hidden = true;
-                    });
-                } else {
-                    continueButton.addEventListener('click', showSample);
-                    backButton.addEventListener('click', backToRolePicker);
-                }
-
-                const selectRole = (category, selectedButton) => {
-                    selectedCategory = category;
-                    selectedRoleButton = selectedButton;
-                    roleList.querySelectorAll('.dress-code-role-button').forEach(button => {
-                        const isSelected = button === selectedButton;
-                        button.classList.toggle('is-selected', isSelected);
-                        button.setAttribute('aria-pressed', String(isSelected));
-                    });
-                    continueButton.disabled = false;
-                };
-
-                groupCategories.forEach((category, categoryIndex) => {
-                    const roleButton = document.createElement('button');
-                    roleButton.className = 'dress-code-role-button';
-                    roleButton.type = 'button';
-                    roleButton.textContent = category.label;
-                    roleButton.setAttribute('aria-pressed', 'false');
-                    roleButton.addEventListener('click', () => selectRole(category, roleButton));
-                    roleList.appendChild(roleButton);
-
-                    if (categoryIndex === 0) {
-                        group.addEventListener('toggle', () => {
-                            if (!group.open) return;
-                            mobileList.querySelectorAll('.dress-code-group[open]').forEach(openGroup => {
-                                if (openGroup !== group) openGroup.open = false;
-                            });
-                        });
-                    }
+                    openDressCodeDialog(selectedCategory.globalIndex, continueButton);
                 });
 
-                sampleStep.append(backButton, display);
-                group.append(summary, roleStep, sampleStep);
+                if (!singleRoleGroup) {
+                    const roleQuestion = document.createElement('p');
+                    roleQuestion.className = 'dress-code-role-question';
+                    roleQuestion.textContent = 'Which role best describes you?';
+
+                    const roleList = document.createElement('div');
+                    roleList.className = 'dress-code-role-list';
+                    roleList.setAttribute('role', 'group');
+                    roleList.setAttribute('aria-label', `${groupLabel} dress code roles`);
+
+                    const selectRole = (category, selectedButton) => {
+                        selectedCategory = category;
+                        roleList.querySelectorAll('.dress-code-role-button').forEach(button => {
+                            const isSelected = button === selectedButton;
+                            button.classList.toggle('is-selected', isSelected);
+                            button.setAttribute('aria-pressed', String(isSelected));
+                        });
+                        continueButton.disabled = false;
+                    };
+
+                    groupCategories.forEach(category => {
+                        const roleButton = document.createElement('button');
+                        roleButton.className = 'dress-code-role-button';
+                        roleButton.type = 'button';
+                        roleButton.textContent = category.label;
+                        roleButton.setAttribute('aria-pressed', 'false');
+                        roleButton.addEventListener('click', () => selectRole(category, roleButton));
+                        roleList.appendChild(roleButton);
+                    });
+
+                    roleStep.append(roleQuestion, roleList, continueButton);
+                } else {
+                    roleStep.append(continueButton);
+                }
+
+                group.addEventListener('toggle', () => {
+                    if (!group.open) return;
+                    mobileList.querySelectorAll('.dress-code-group[open]').forEach(openGroup => {
+                        if (openGroup !== group) openGroup.open = false;
+                    });
+                });
+
+                group.append(summary, roleStep);
                 mobileList.appendChild(group);
             });
         }
