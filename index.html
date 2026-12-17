@@ -30,7 +30,7 @@
     <meta name="twitter:image" content="https://cuartero-and-ramos-nuptial.com/assets/og-preview.jpg?v=2">
 
     <link rel="icon" type="image/svg+xml" href="assets/monogram/monogram-themed.svg">
-    <link rel="stylesheet" href="style.css?v=75">
+    <link rel="stylesheet" href="style.css?v=76">
 </head>
 <body class="invitation-loading">
 
@@ -516,7 +516,7 @@
                 <h3 class="party-group-title">Principal Sponsors</h3>
                 <div class="party-table-wrap">
                     <table class="party-table sponsors-table">
-                        <thead><tr><th scope="col">Ninong</th><th scope="col">Ninang</th></tr></thead>
+                        <thead><tr><th scope="col">Ninong</th><th class="party-amp-col" aria-hidden="true"></th><th scope="col">Ninang</th></tr></thead>
                         <tbody id="principal-sponsors-body"></tbody>
                     </table>
                 </div>
@@ -559,7 +559,7 @@
                 <h3 class="party-group-title">Groomsmen &amp; Bridesmaids</h3>
                 <div class="party-table-wrap">
                     <table class="party-table attendants-table">
-                        <thead><tr><th scope="col">Groomsman</th><th scope="col">Bridesmaid</th></tr></thead>
+                        <thead><tr><th scope="col">Groomsman</th><th class="party-amp-col" aria-hidden="true"></th><th scope="col">Bridesmaid</th></tr></thead>
                         <tbody id="attendants-body"></tbody>
                     </table>
                 </div>
@@ -3157,6 +3157,43 @@
             });
         }
 
+        const PARTY_HONORIFIC_RE = /^((?:Hon\.?\s+Vice\s+Mayor|Hon\.?\s+Mayor|Hon\.?\s+Gov\.?|Hon\.?\s+Cong\.?|Brgy\.?\s+Capt\.?|Hon\.?|Engr\.?|Atty\.?|Dr\.?|Arch\.?|Ar\.?|Capt\.?|Col\.?|Gen\.?|Rev\.?|Fr\.?|Ptr\.?|Prof\.?|Kgd\.?|Mrs\.?|Mr\.?|Ms\.?))\s+(.+)$/i;
+
+        function formatPartyNameParts(rawName) {
+            const cleaned = String(rawName || '').trim().replace(/\s+/g, ' ');
+            if (!cleaned) {
+                return { honorific: '', name: '—', isEmpty: true };
+            }
+            const match = cleaned.match(PARTY_HONORIFIC_RE);
+            const honorific = match ? match[1].trim() : '';
+            const baseName = match ? match[2].trim() : cleaned;
+            const gluedName = baseName
+                .replace(/\b([A-Z]\.)\s+([A-Z])/g, '$1\u00A0$2')
+                .replace(/\b(De|Dela|Del|San|Sta\.?)\s+([A-Z])/g, '$1\u00A0$2');
+            return { honorific, name: gluedName, isEmpty: false };
+        }
+
+        function buildPartyNameCell(rawName) {
+            const cell = document.createElement('td');
+            const parts = formatPartyNameParts(rawName);
+            if (parts.isEmpty) {
+                cell.className = 'party-name-empty';
+                cell.textContent = '—';
+                return cell;
+            }
+            if (parts.honorific) {
+                const honorificEl = document.createElement('span');
+                honorificEl.className = 'party-name-honorific';
+                honorificEl.textContent = parts.honorific;
+                cell.appendChild(honorificEl);
+            }
+            const nameEl = document.createElement('span');
+            nameEl.className = 'party-name-text';
+            nameEl.textContent = parts.name;
+            cell.appendChild(nameEl);
+            return cell;
+        }
+
         function renderNamePairTable(tbodyId, entries, emptyMessage) {
             const tbody = document.getElementById(tbodyId);
             const populatedEntries = entries.filter(person =>
@@ -3166,7 +3203,8 @@
             if (populatedEntries.length === 0) {
                 const row = document.createElement('tr');
                 const cell = document.createElement('td');
-                cell.colSpan = 2;
+                cell.colSpan = 3;
+                cell.className = 'party-table-empty';
                 cell.textContent = emptyMessage;
                 row.appendChild(cell);
                 tbody.replaceChildren(row);
@@ -3175,11 +3213,18 @@
 
             const rows = populatedEntries.map(person => {
                 const row = document.createElement('tr');
-                [person.name_1, person.name_2].forEach(name => {
-                    const cell = document.createElement('td');
-                    cell.textContent = String(name || '').trim() || '—';
-                    row.appendChild(cell);
-                });
+                const hasLeft = Boolean(String(person.name_1 || '').trim());
+                const hasRight = Boolean(String(person.name_2 || '').trim());
+
+                row.appendChild(buildPartyNameCell(person.name_1));
+
+                const ampCell = document.createElement('td');
+                ampCell.className = 'party-amp-cell';
+                ampCell.setAttribute('aria-hidden', 'true');
+                ampCell.textContent = (hasLeft && hasRight) ? '&' : '';
+                row.appendChild(ampCell);
+
+                row.appendChild(buildPartyNameCell(person.name_2));
                 return row;
             });
 

@@ -5570,3 +5570,176 @@ body.invitation-opened #home .hero-buttons { animation-delay: 480ms; }
         transform: none;
     }
 }
+
+/* =========================================
+   EDITORIAL INVITATION LEDGER TABLES (OPTION 1A)
+   Principal Sponsors & Groomsmen/Bridesmaids
+   ========================================= */
+#wedding-party .party-table-wrap {
+    max-width: 840px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+}
+
+#wedding-party .party-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    color: var(--color-espresso);
+}
+
+#wedding-party .party-table th,
+#wedding-party .party-table td {
+    width: calc(50% - 17px);
+    height: auto;
+    min-height: 0;
+    padding: 15px 10px;
+    border-left: 0;
+    border-bottom: 1px solid var(--color-border-subtle);
+    vertical-align: middle;
+    text-align: center;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+#wedding-party .party-table thead th {
+    background: transparent;
+    color: var(--color-terracotta, #965728);
+    border-bottom: 1px solid var(--color-terracotta, #965728);
+    padding: 0 8px 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+#wedding-party .party-table thead th.party-amp-col,
+#wedding-party .party-table tbody td.party-amp-cell {
+    width: 34px;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#wedding-party .party-table tbody td.party-amp-cell {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--color-terracotta, #965728);
+    opacity: 0.65;
+    user-select: none;
+}
+
+#wedding-party .party-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+#wedding-party .party-name-honorific {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-terracotta, #965728);
+    opacity: 0.85;
+    margin-bottom: 3px;
+    line-height: 1.2;
+}
+
+#wedding-party .party-name-text {
+    display: block;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.22rem;
+    font-weight: 500;
+    line-height: 1.28;
+    color: var(--color-espresso);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    white-space: normal;
+    text-overflow: clip;
+}
+
+#wedding-party .party-name-empty {
+    color: var(--color-text-muted, #7a6a5d);
+    opacity: 0.55;
+}
+
+#wedding-party .party-table-empty {
+    width: 100%;
+    padding: 22px 12px;
+    color: var(--color-text-muted, #7a6a5d);
+    font-style: italic;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #wedding-party .party-table tbody tr {
+        transition: background-color 180ms ease;
+    }
+
+    #wedding-party .party-table tbody tr:hover {
+        background: rgba(150, 87, 40, 0.035);
+    }
+}
+
+@media (max-width: 767px) {
+    #wedding-party .party-table thead th {
+        font-size: 0.66rem;
+        letter-spacing: 0.16em;
+        padding: 0 4px 10px;
+    }
+
+    #wedding-party .party-table th,
+    #wedding-party .party-table td {
+        width: calc(50% - 9px);
+        padding: 13px 4px;
+    }
+
+    #wedding-party .party-table thead th.party-amp-col,
+    #wedding-party .party-table tbody td.party-amp-cell {
+        width: 18px;
+        font-size: 0.95rem;
+    }
+
+    #wedding-party .party-name-honorific {
+        font-size: 0.56rem;
+        letter-spacing: 0.12em;
+        margin-bottom: 2px;
+    }
+
+    #wedding-party .party-name-text {
+        font-size: 1.04rem;
+        line-height: 1.24;
+    }
+}
+
+@media (max-width: 360px) {
+    #wedding-party .party-table th,
+    #wedding-party .party-table td {
+        width: calc(50% - 7px);
+        padding: 11px 3px;
+    }
+
+    #wedding-party .party-table thead th.party-amp-col,
+    #wedding-party .party-table tbody td.party-amp-cell {
+        width: 14px;
+        font-size: 0.88rem;
+    }
+
+    #wedding-party .party-name-honorific {
+        font-size: 0.52rem;
+    }
+
+    #wedding-party .party-name-text {
+        font-size: 0.96rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #wedding-party .party-table tbody tr {
+        transition: none;
+    }
+}
